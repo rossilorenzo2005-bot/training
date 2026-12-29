@@ -558,52 +558,149 @@
 
         .wo-list { display: flex; flex-direction: column; gap: 11px; }
         .wo-ex-card { display: flex; flex-direction: column; gap: 10px; }
+        .wo-ex-card.is-collapsed { gap: 0; padding: 11px 13px; }
+        .wo-ex-card.is-complete { border-color: rgba(16, 185, 129, 0.45); background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), var(--card)); }
         .wo-ex-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
-        .sets-grid { display: flex; flex-direction: column; gap: 8px; }
-
-        .set-chip {
+        .wo-ex-head-toggle {
             display: flex;
-            flex-direction: column;
-            gap: 7px;
-            padding: 9px 10px;
-            border-radius: 10px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex: 1;
+            min-width: 0;
+            text-align: left;
+            padding: 2px 0;
+        }
+        .wo-collapse-meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .wo-chevron {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
             background: var(--card-alt);
             border: 1px solid var(--border);
-            min-width: 0;
+            color: var(--muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 800;
+            transition: transform 0.18s ease, color 0.18s ease, border-color 0.18s ease;
         }
-
+        .wo-ex-card:not(.is-collapsed) .wo-chevron { transform: rotate(180deg); }
+        .wo-ex-card.is-complete .wo-chevron { color: var(--emerald); border-color: rgba(16, 185, 129, 0.35); }
+        .sets-grid { display: flex; flex-direction: column; gap: 8px; }
+        .wo-ex-card.is-collapsed .sets-grid { display: none; }
+        .wo-ex-card.is-collapsed .thumb-wrap { width: 58px; height: 34px; border-radius: 6px; }
+        .set-chip {
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+        }
+        .set-chip.checked {
+            border-color: rgba(16, 185, 129, 0.4);
+            background: rgba(16, 185, 129, 0.08);
+        }
         .set-chip-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
+            gap: 10px;
+            width: 100%;
             min-width: 0;
         }
-
-        .set-chip.checked { border-color: rgba(16, 185, 129, 0.48); background: rgba(16, 185, 129, 0.09); }
-        .set-left { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; }
-
-        .rep-input {
-            width: 56px;
-            padding: 4px 6px;
-            border-radius: 7px;
-            border: 1px solid var(--border);
-            background: #0b1118;
-            color: var(--text);
-            text-align: center;
-            font-size: 12.5px;
+        .set-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            font-size: 14px;
             font-weight: 700;
-            font-variant-numeric: tabular-nums;
+            color: var(--text);
+            cursor: pointer;
         }
-
+        .set-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .rep-input {
+            background: #0f172a;
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            width: 58px;
+            text-align: center;
+            padding: 6px;
+            font-weight: 700;
+            font-size: 15px;
+            font-variant-numeric: tabular-nums;
+            -moz-appearance: textfield;
+        }
+        .rep-input:focus {
+            outline: none;
+            border-color: var(--emerald);
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+        }
+        .rep-unit {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            white-space: nowrap;
+        }
         .rpe-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
-            padding-top: 6px;
+            gap: 10px;
+            margin-top: 8px;
+            padding-top: 8px;
             border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .rpe-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+            flex-shrink: 0;
+        }
+        .rpe-pills {
+            display: flex;
+            gap: 6px;
+            flex: 1;
+            max-width: 240px;
+            justify-content: flex-end;
+        }
+
+        .rpe-pill {
+            flex: 1;
+            height: 32px;
+            border-radius: 8px;
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #cbd5e1;
+        }
+
+        .rpe-pill.active,
+        .rpe-pill.easy.active {
+            background: #10b981;
+            border-color: #10b981;
+            color: #04130d;
         }
 
         .rpe-label { font-size: 11px; font-weight: 700; color: var(--muted); }
@@ -1095,6 +1192,7 @@
                     checkedSets: {},
                     draftReps: {},
                     rpe: {},
+                    collapsedExercises: {},
                     restChecks: {},
                     logs: []
                 };
@@ -1119,6 +1217,7 @@
                     if (parsed.checkedSets && typeof parsed.checkedSets === 'object') base.checkedSets = parsed.checkedSets;
                     if (parsed.draftReps && typeof parsed.draftReps === 'object') base.draftReps = parsed.draftReps;
                     if (parsed.rpe && typeof parsed.rpe === 'object') base.rpe = parsed.rpe;
+                    if (parsed.collapsedExercises && typeof parsed.collapsedExercises === 'object') base.collapsedExercises = parsed.collapsedExercises;
                     if (parsed.restChecks && typeof parsed.restChecks === 'object') base.restChecks = parsed.restChecks;
                     if (Array.isArray(parsed.logs)) base.logs = parsed.logs;
                 } catch (e) {
@@ -1392,7 +1491,6 @@
                 var ms = timer.endTime - Date.now();
                 if (ms <= 0) {
                     triggerTimerDone();
-                    showToast('Recupero terminato! Prossima serie.');
                     return;
                 }
                 updateTimerDOM();
@@ -1997,10 +2095,13 @@
 
                 var exCards = d.exercises.map(function (ex) {
                     var target = getTarget(ex);
+                    var exKey = d.id + '_' + ex.id;
+                    var doneSets = 0;
                     var setsHtml = '';
                     for (var s = 0; s < ex.sets; s++) {
                         var key = d.id + '_' + ex.id + '_' + s;
                         var isChk = !!state.checkedSets[key];
+                        if (isChk) doneSets++;
                         var repVal = (typeof state.draftReps[key] === 'number') ? state.draftReps[key] : target;
                         var curSetRpe = state.rpe[key] || null;
                         var rpeBtns = '';
@@ -2011,11 +2112,14 @@
                         setsHtml +=
                             '<div class="set-chip ' + (isChk ? 'checked' : '') + '">' +
                                 '<div class="set-chip-top">' +
-                                    '<button type="button" class="set-left" data-set-toggle="' + key + '" data-rest="' + ex.rest + '" data-exname="' + ex.name + '">' +
-                                        '<span class="check-box" style="width:19px;height:19px;font-size:11px;">' + (isChk ? '✓' : '') + '</span>' +
+                                    '<button type="button" class="set-left" data-set-toggle="' + key + '" data-ex-key="' + exKey + '" data-ex-sets="' + ex.sets + '" data-rest="' + ex.rest + '" data-exname="' + ex.name + '">' +
+                                        '<span class="check-box" style="width:20px;height:20px;font-size:12px;">' + (isChk ? '✓' : '') + '</span>' +
                                         '<span>Serie ' + (s + 1) + '</span>' +
                                     '</button>' +
-                                    '<input class="rep-input" type="number" min="1" max="300" value="' + repVal + '" data-rep-key="' + key + '" aria-label="Ripetizioni serie ' + (s + 1) + '">' +
+                                    '<div class="set-right">' +
+                                        '<input class="rep-input" type="number" min="1" max="300" value="' + repVal + '" data-rep-key="' + key + '" aria-label="Ripetizioni serie ' + (s + 1) + '">' +
+                                        '<span class="rep-unit">' + ex.unit + '</span>' +
+                                    '</div>' +
                                 '</div>' +
                                 '<div class="rpe-row">' +
                                     '<span class="rpe-label" title="RPE = ripetizioni di riserva in questa serie (6 = 4+ rip, 10 = cedimento)">RPE</span>' +
@@ -2024,15 +2128,30 @@
                             '</div>';
                     }
 
-                    return '<div class="wo-ex-card">' +
+                    var isComplete = doneSets >= ex.sets;
+                    var isCollapsed = !!state.collapsedExercises[exKey];
+                    var statusBadge = isComplete
+                        ? '<span class="badge emerald">✓ ' + doneSets + '/' + ex.sets + ' serie</span>'
+                        : '<span class="badge">' + doneSets + '/' + ex.sets + '</span>';
+                    var subMeta = isCollapsed
+                        ? (isComplete ? 'Completato • tocca per espandere' : ('Target: ' + ex.sets + ' × ' + formatTarget(ex, target)))
+                        : ('Target: ' + ex.sets + ' × ' + formatTarget(ex, target) + ' • rec ' + ex.rest + 's');
+
+                    return '<div class="wo-ex-card' + (isCollapsed ? ' is-collapsed' : '') + (isComplete ? ' is-complete' : '') + '">' +
                         '<div class="wo-ex-head">' +
-                            '<button class="thumb-wrap" data-open-modal="' + ex.id + '" data-modal-day="' + d.id + '" aria-label="Apri guida ' + ex.name + '">' +
+                            '<button type="button" class="thumb-wrap" data-open-modal="' + ex.id + '" data-modal-day="' + d.id + '" aria-label="Apri guida ' + ex.name + '">' +
                                 '<canvas data-ex-id="' + ex.id + '"></canvas>' +
                             '</button>' +
-                            '<div class="ex-info">' +
-                                '<div class="ex-name">' + ex.name + '</div>' +
-                                '<div class="ex-meta">Target: ' + ex.sets + ' × ' + formatTarget(ex, target) + ' • rec ' + ex.rest + 's</div>' +
-                            '</div>' +
+                            '<button type="button" class="wo-ex-head-toggle" data-toggle-collapse="' + exKey + '" aria-expanded="' + (!isCollapsed) + '" aria-label="' + (isCollapsed ? 'Espandi ' : 'Riduci ') + ex.name + '">' +
+                                '<div class="ex-info">' +
+                                    '<div class="ex-name">' + ex.name + '</div>' +
+                                    '<div class="ex-meta">' + subMeta + '</div>' +
+                                '</div>' +
+                                '<div class="wo-collapse-meta">' +
+                                    statusBadge +
+                                    '<span class="wo-chevron" aria-hidden="true">▾</span>' +
+                                '</div>' +
+                            '</button>' +
                         '</div>' +
                         '<div class="sets-grid">' + setsHtml + '</div>' +
                     '</div>';
@@ -2046,15 +2165,36 @@
                     btn.addEventListener('click', function () { openModal(d.id, btn.getAttribute('data-open-modal')); });
                 });
 
+                body.querySelectorAll('[data-toggle-collapse]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        var exKey = btn.getAttribute('data-toggle-collapse');
+                        state.collapsedExercises[exKey] = !state.collapsedExercises[exKey];
+                        saveState();
+                        renderAllenamento();
+                    });
+                });
+
                 body.querySelectorAll('[data-set-toggle]').forEach(function (btn) {
                     btn.addEventListener('click', function () {
                         var key = btn.getAttribute('data-set-toggle');
+                        var exKey = btn.getAttribute('data-ex-key');
+                        var exSets = parseInt(btn.getAttribute('data-ex-sets'), 10) || 0;
                         var nextVal = !state.checkedSets[key];
                         if (nextVal) {
                             state.checkedSets[key] = true;
+                            var completedNow = 0;
+                            for (var si = 0; si < exSets; si++) {
+                                if (state.checkedSets[exKey + '_' + si]) completedNow++;
+                            }
+                            if (exSets > 0 && completedNow >= exSets) {
+                                state.collapsedExercises[exKey] = true;
+                            }
                             startRestTimer(parseInt(btn.getAttribute('data-rest'), 10) || 90, btn.getAttribute('data-exname'));
                         } else {
                             delete state.checkedSets[key];
+                            if (state.collapsedExercises[exKey]) {
+                                delete state.collapsedExercises[exKey];
+                            }
                         }
                         saveState();
                         renderAllenamento();
@@ -2104,6 +2244,7 @@
                             delete state.draftReps[ck];
                             delete state.rpe[ck];
                         }
+                        delete state.collapsedExercises[d.id + '_' + ex.id];
                     });
 
                     var avgRpe = rpes.length ? (rpes.reduce(function (a, b) { return a + b; }, 0) / rpes.length).toFixed(1) : '—';
@@ -2226,6 +2367,7 @@
                         if (parsed.checkedSets && typeof parsed.checkedSets === 'object') clean.checkedSets = parsed.checkedSets;
                         if (parsed.draftReps && typeof parsed.draftReps === 'object') clean.draftReps = parsed.draftReps;
                         if (parsed.rpe && typeof parsed.rpe === 'object') clean.rpe = parsed.rpe;
+                        if (parsed.collapsedExercises && typeof parsed.collapsedExercises === 'object') clean.collapsedExercises = parsed.collapsedExercises;
                         if (parsed.restChecks && typeof parsed.restChecks === 'object') clean.restChecks = parsed.restChecks;
                         if (Array.isArray(parsed.logs)) clean.logs = parsed.logs;
                         state = clean; saveState();
