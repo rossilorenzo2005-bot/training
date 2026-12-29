@@ -39,7 +39,7 @@
             margin: 0;
             padding: 0;
             width: 100%;
-            max-width: 100%;
+            max-width: 100vw;
             overflow-x: hidden;
             background: var(--bg);
             color: var(--text);
@@ -64,8 +64,9 @@
             width: 100%;
             max-width: 720px;
             margin: 0 auto;
-            padding: calc(12px + env(safe-area-inset-top)) 14px calc(90px + env(safe-area-inset-bottom));
+            padding: calc(12px + env(safe-area-inset-top)) 14px calc(94px + env(safe-area-inset-bottom));
             overflow-x: hidden;
+            min-width: 0;
         }
 
         /* =========================================================
@@ -204,36 +205,12 @@
             min-width: 0;
         }
 
-        .btn:active {
-            transform: scale(0.98);
-        }
-
-        .btn-primary {
-            background: var(--emerald);
-            color: #04130d;
-        }
-
-        .btn-secondary {
-            background: var(--card-alt);
-            color: var(--text);
-            border: 1px solid var(--border);
-        }
-
-        .btn-orange {
-            background: var(--orange-soft);
-            color: var(--orange);
-            border: 1px solid rgba(249, 115, 22, 0.38);
-        }
-
-        .btn-danger {
-            background: var(--danger-soft);
-            color: var(--danger);
-            border: 1px solid rgba(239, 68, 68, 0.35);
-        }
-
-        .btn-full {
-            width: 100%;
-        }
+        .btn:active { transform: scale(0.98); }
+        .btn-primary { background: var(--emerald); color: #04130d; }
+        .btn-secondary { background: var(--card-alt); color: var(--text); border: 1px solid var(--border); }
+        .btn-orange { background: var(--orange-soft); color: var(--orange); border: 1px solid rgba(249, 115, 22, 0.38); }
+        .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.35); }
+        .btn-full { width: 100%; }
 
         /* =========================================================
            4-DAY OVERVIEW GRID
@@ -280,9 +257,7 @@
             color: var(--emerald);
         }
 
-        .day-tile.is-rest .day-num {
-            color: var(--orange);
-        }
+        .day-tile.is-rest .day-num { color: var(--orange); }
 
         .day-count {
             font-size: 10px;
@@ -331,19 +306,8 @@
             min-width: 0;
         }
 
-        .section-title {
-            margin: 0;
-            font-size: 17px;
-            font-weight: 800;
-            min-width: 0;
-        }
-
-        .section-sub {
-            margin: 3px 0 0;
-            font-size: 12.5px;
-            color: var(--muted);
-            min-width: 0;
-        }
+        .section-title { margin: 0; font-size: 17px; font-weight: 800; min-width: 0; }
+        .section-sub { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); min-width: 0; }
 
         .badge {
             display: inline-flex;
@@ -359,24 +323,10 @@
             flex-shrink: 0;
         }
 
-        .badge.emerald {
-            background: var(--emerald-soft);
-            border-color: rgba(16, 185, 129, 0.35);
-            color: var(--emerald);
-        }
+        .badge.emerald { background: var(--emerald-soft); border-color: rgba(16, 185, 129, 0.35); color: var(--emerald); }
+        .badge.orange { background: var(--orange-soft); border-color: rgba(249, 115, 22, 0.35); color: var(--orange); }
 
-        .badge.orange {
-            background: var(--orange-soft);
-            border-color: rgba(249, 115, 22, 0.35);
-            color: var(--orange);
-        }
-
-        .ex-list {
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-            min-width: 0;
-        }
+        .ex-list { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
 
         .ex-row {
             display: flex;
@@ -400,46 +350,16 @@
             flex-shrink: 0;
         }
 
-        .thumb-wrap canvas {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-
-        .ex-info {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .ex-name {
-            font-size: 13.5px;
-            font-weight: 700;
-            color: var(--text);
-            margin-bottom: 2px;
-        }
-
-        .ex-meta {
-            font-size: 11.5px;
-            color: var(--muted);
-            font-variant-numeric: tabular-nums;
-        }
-
-        .ex-chevron {
-            color: var(--muted);
-            font-size: 16px;
-            flex-shrink: 0;
-            padding-right: 2px;
-        }
+        .thumb-wrap canvas { width: 100%; height: 100%; display: block; }
+        .ex-info { flex: 1; min-width: 0; }
+        .ex-name { font-size: 13.5px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+        .ex-meta { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+        .ex-chevron { color: var(--muted); font-size: 16px; flex-shrink: 0; padding-right: 2px; }
 
         /* =========================================================
            REST CHECKLIST
            ========================================================= */
-        .rest-checklist {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin: 12px 0 14px;
-        }
+        .rest-checklist { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 14px; }
 
         .rest-item {
             display: flex;
@@ -454,10 +374,7 @@
             min-width: 0;
         }
 
-        .rest-item.checked {
-            border-color: rgba(16, 185, 129, 0.45);
-            background: rgba(16, 185, 129, 0.08);
-        }
+        .rest-item.checked { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.08); }
 
         .check-box {
             width: 22px;
@@ -473,19 +390,11 @@
             flex-shrink: 0;
         }
 
-        .checked .check-box {
-            background: var(--emerald);
-            border-color: var(--emerald);
-        }
-
-        .rest-item-text {
-            font-size: 13px;
-            font-weight: 600;
-            min-width: 0;
-        }
+        .checked .check-box { background: var(--emerald); border-color: var(--emerald); }
+        .rest-item-text { font-size: 13px; font-weight: 600; min-width: 0; }
 
         /* =========================================================
-           ALLENAMENTO TAB
+           ALLENAMENTO TAB & TIMER
            ========================================================= */
         .day-pills {
             display: grid;
@@ -505,17 +414,8 @@
             text-align: center;
         }
 
-        .day-pill.active {
-            background: var(--emerald-soft);
-            border-color: var(--emerald);
-            color: var(--emerald);
-        }
-
-        .day-pill.rest.active {
-            background: var(--orange-soft);
-            border-color: var(--orange);
-            color: var(--orange);
-        }
+        .day-pill.active { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); }
+        .day-pill.rest.active { background: var(--orange-soft); border-color: var(--orange); color: var(--orange); }
 
         .timer-card {
             background: var(--card);
@@ -529,18 +429,8 @@
             min-width: 0;
         }
 
-        .timer-ring-box {
-            position: relative;
-            width: 62px;
-            height: 62px;
-            flex-shrink: 0;
-        }
-
-        .timer-ring-box svg {
-            width: 62px;
-            height: 62px;
-            transform: rotate(-90deg);
-        }
+        .timer-ring-box { position: relative; width: 62px; height: 62px; flex-shrink: 0; }
+        .timer-ring-box svg { width: 62px; height: 62px; transform: rotate(-90deg); }
 
         .timer-label {
             position: absolute;
@@ -553,23 +443,9 @@
             font-variant-numeric: tabular-nums;
         }
 
-        .timer-info {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .timer-title {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--muted);
-            margin-bottom: 7px;
-        }
-
-        .timer-controls {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
+        .timer-info { flex: 1; min-width: 0; }
+        .timer-title { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 7px; }
+        .timer-controls { display: flex; flex-wrap: wrap; gap: 6px; }
 
         .t-btn {
             padding: 6px 10px;
@@ -581,42 +457,114 @@
             color: var(--text);
         }
 
-        .t-btn.primary {
-            background: var(--emerald);
-            color: #04130d;
-            border-color: var(--emerald);
+        .t-btn.primary { background: var(--emerald); color: #04130d; border-color: var(--emerald); }
+
+        /* FLOATING TOP-RIGHT REST TIMER PILL */
+        .ftimer {
+            position: fixed;
+            top: calc(env(safe-area-inset-top, 0px) + 10px);
+            right: 12px;
+            z-index: 95;
+            width: 214px;
+            padding: 10px 12px;
+            border-radius: 16px;
+            background: rgba(15, 22, 30, 0.95);
+            border: 1.5px solid rgba(16, 185, 129, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+            color: #fff;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, width 0.2s ease;
         }
 
-        .wo-list {
+        .ftimer.hidden { display: none; }
+
+        .ftimer-top {
             display: flex;
-            flex-direction: column;
-            gap: 11px;
-        }
-
-        .wo-ex-card {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .wo-ex-head {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
-        }
-
-        .sets-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            justify-content: space-between;
+            align-items: baseline;
             gap: 8px;
         }
 
+        .ftimer-label {
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--emerald);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .ftimer-time {
+            font-variant-numeric: tabular-nums;
+            font-size: 20px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .ftimer-bar {
+            height: 4px;
+            margin: 7px 0;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            overflow: hidden;
+        }
+
+        .ftimer-progress {
+            height: 100%;
+            width: 100%;
+            background: var(--emerald);
+            transition: width 0.2s linear;
+        }
+
+        .ftimer-actions { display: flex; gap: 6px; }
+
+        .ftimer-btn {
+            flex: 1;
+            padding: 6px 0;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.13);
+            color: #fff;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .ftimer-btn--danger { background: rgba(239, 68, 68, 0.32); }
+
+        .ftimer.done {
+            width: min(350px, calc(100vw - 24px));
+            right: 12px;
+            background: #dc2626;
+            border-color: #fef08a;
+            animation: ftimer-pulse 0.6s ease-in-out infinite alternate;
+        }
+
+        .ftimer.done .ftimer-label { color: #fef08a; }
+        .ftimer.done .ftimer-progress { background: #fef08a; width: 100%; }
+
+        @keyframes ftimer-pulse {
+            from { transform: scale(1); box-shadow: 0 0 0 0 rgba(254, 240, 138, 0.75); }
+            to { transform: scale(1.03); box-shadow: 0 0 0 12px rgba(254, 240, 138, 0); }
+        }
+
+        body.timer-finished-flash { animation: screen-flash 0.5s ease-in-out 3; }
+
+        @keyframes screen-flash {
+            0%, 100% { box-shadow: inset 0 0 0 0 rgba(239, 68, 68, 0); }
+            50% { box-shadow: inset 0 0 0 12px rgba(239, 68, 68, 0.88); }
+        }
+
+        .wo-list { display: flex; flex-direction: column; gap: 11px; }
+        .wo-ex-card { display: flex; flex-direction: column; gap: 10px; }
+        .wo-ex-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .sets-grid { display: flex; flex-direction: column; gap: 8px; }
+
         .set-chip {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
+            flex-direction: column;
+            gap: 7px;
             padding: 9px 10px;
             border-radius: 10px;
             background: var(--card-alt);
@@ -624,21 +572,19 @@
             min-width: 0;
         }
 
-        .set-chip.checked {
-            border-color: rgba(16, 185, 129, 0.48);
-            background: rgba(16, 185, 129, 0.09);
-        }
-
-        .set-left {
+        .set-chip-top {
             display: flex;
             align-items: center;
-            gap: 7px;
-            font-size: 12.5px;
-            font-weight: 700;
+            justify-content: space-between;
+            gap: 8px;
+            min-width: 0;
         }
 
+        .set-chip.checked { border-color: rgba(16, 185, 129, 0.48); background: rgba(16, 185, 129, 0.09); }
+        .set-left { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; }
+
         .rep-input {
-            width: 52px;
+            width: 56px;
             padding: 4px 6px;
             border-radius: 7px;
             border: 1px solid var(--border);
@@ -656,43 +602,26 @@
             justify-content: space-between;
             gap: 8px;
             flex-wrap: wrap;
-            padding-top: 4px;
+            padding-top: 6px;
             border-top: 1px solid rgba(255, 255, 255, 0.06);
         }
 
-        .rpe-label {
-            font-size: 11.5px;
-            font-weight: 700;
-            color: var(--muted);
-        }
-
-        .rpe-pills {
-            display: flex;
-            gap: 5px;
-        }
+        .rpe-label { font-size: 11px; font-weight: 700; color: var(--muted); }
+        .rpe-pills { display: flex; gap: 4px; flex-wrap: wrap; }
 
         .rpe-pill {
-            width: 32px;
-            height: 29px;
+            width: 31px;
+            height: 28px;
             border-radius: 7px;
-            background: var(--card-alt);
+            background: #0b1118;
             border: 1px solid var(--border);
             font-size: 12px;
             font-weight: 700;
             color: var(--muted);
         }
 
-        .rpe-pill.active {
-            background: var(--orange);
-            border-color: var(--orange);
-            color: #160a03;
-        }
-
-        .rpe-pill.easy.active {
-            background: var(--emerald);
-            border-color: var(--emerald);
-            color: #04130d;
-        }
+        .rpe-pill.active { background: var(--orange); border-color: var(--orange); color: #160a03; }
+        .rpe-pill.easy.active { background: var(--emerald); border-color: var(--emerald); color: #04130d; }
 
         /* =========================================================
            DIARIO TAB
@@ -704,70 +633,16 @@
             margin-bottom: 14px;
         }
 
-        .kpi-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            padding: 13px;
-        }
-
-        .kpi-val {
-            font-size: 22px;
-            font-weight: 800;
-            color: var(--emerald);
-            font-variant-numeric: tabular-nums;
-        }
-
-        .kpi-lbl {
-            font-size: 11.5px;
-            color: var(--muted);
-            margin-top: 2px;
-        }
-
-        .backup-actions {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px;
-            margin-top: 10px;
-        }
-
-        .log-list {
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-            margin-top: 12px;
-        }
-
-        .log-card {
-            background: var(--card-alt);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            padding: 12px;
-        }
-
-        .log-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 4px;
-        }
-
-        .log-title {
-            font-size: 13.5px;
-            font-weight: 700;
-        }
-
-        .log-date {
-            font-size: 11px;
-            color: var(--muted);
-            font-variant-numeric: tabular-nums;
-        }
-
-        .log-meta {
-            font-size: 12px;
-            color: var(--muted);
-        }
+        .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 13px; }
+        .kpi-val { font-size: 22px; font-weight: 800; color: var(--emerald); font-variant-numeric: tabular-nums; }
+        .kpi-lbl { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+        .backup-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+        .log-list { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
+        .log-card { background: var(--card-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; }
+        .log-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+        .log-title { font-size: 13.5px; font-weight: 700; }
+        .log-date { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+        .log-meta { font-size: 12px; color: var(--muted); }
 
         /* =========================================================
            BOTTOM TAB BAR
@@ -806,15 +681,8 @@
             font-weight: 700;
         }
 
-        .tab-btn.active {
-            color: var(--emerald);
-            background: rgba(16, 185, 129, 0.1);
-        }
-
-        .tab-btn svg {
-            width: 21px;
-            height: 21px;
-        }
+        .tab-btn.active { color: var(--emerald); background: rgba(16, 185, 129, 0.1); }
+        .tab-btn svg { width: 21px; height: 21px; }
 
         /* =========================================================
            ANIMATION GUIDE MODAL
@@ -823,7 +691,7 @@
             display: none;
             position: fixed;
             inset: 0;
-            z-index: 60;
+            z-index: 100;
             background: rgba(3, 7, 11, 0.84);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
@@ -832,9 +700,7 @@
             justify-content: center;
         }
 
-        .modal-backdrop.open {
-            display: flex;
-        }
+        .modal-backdrop.open { display: flex; }
 
         .modal-box {
             width: 100%;
@@ -850,12 +716,7 @@
             gap: 12px;
         }
 
-        .modal-head {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 10px;
-        }
+        .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 
         .modal-close {
             width: 34px;
@@ -878,24 +739,9 @@
             border: 1px solid var(--border);
         }
 
-        .modal-canvas-wrap canvas {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-
-        .modal-controls {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .speed-group {
-            display: flex;
-            gap: 6px;
-        }
+        .modal-canvas-wrap canvas { width: 100%; height: 100%; display: block; }
+        .modal-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+        .speed-group { display: flex; gap: 6px; }
 
         .speed-btn {
             padding: 7px 10px;
@@ -907,11 +753,7 @@
             color: var(--muted);
         }
 
-        .speed-btn.active {
-            background: var(--orange-soft);
-            border-color: var(--orange);
-            color: var(--orange);
-        }
+        .speed-btn.active { background: var(--orange-soft); border-color: var(--orange); color: var(--orange); }
 
         .cue-box {
             background: var(--card-alt);
@@ -931,16 +773,14 @@
             letter-spacing: 0.05em;
         }
 
-        .cue-box.warn strong {
-            color: var(--orange);
-        }
+        .cue-box.warn strong { color: var(--orange); }
 
         .toast {
             position: fixed;
             top: calc(14px + env(safe-area-inset-top));
             left: 50%;
             transform: translateX(-50%) translateY(-20px);
-            z-index: 90;
+            z-index: 110;
             background: #10241c;
             border: 1px solid rgba(16, 185, 129, 0.5);
             color: var(--text);
@@ -955,17 +795,25 @@
             text-align: center;
         }
 
-        .toast.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        .hidden {
-            display: none !important;
-        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
+    <!-- FLOATING TOP-RIGHT REST TIMER PILL -->
+    <div id="floating-timer" class="ftimer hidden" role="status" aria-live="assertive">
+        <div class="ftimer-top">
+            <span id="ftimer-label" class="ftimer-label">RECUPERO</span>
+            <span id="ftimer-time" class="ftimer-time">01:30</span>
+        </div>
+        <div class="ftimer-bar"><div id="ftimer-progress" class="ftimer-progress"></div></div>
+        <div class="ftimer-actions">
+            <button type="button" id="ftimer-toggle" class="ftimer-btn">Pausa</button>
+            <button type="button" id="ftimer-plus15" class="ftimer-btn">+15s</button>
+            <button type="button" id="ftimer-stop" class="ftimer-btn ftimer-btn--danger">Stop</button>
+        </div>
+    </div>
+
     <div class="app-shell">
         <header class="app-header">
             <div class="brand">
@@ -1074,7 +922,7 @@
             'use strict';
 
             /* =========================================================
-               1. IMMUTABLE 4-DAY ROUTINE (NEVER OVERWRITTEN BY STORAGE)
+               1. IMMUTABLE 4-DAY ROUTINE
                ========================================================= */
             var STORAGE_KEY = 'calisthenics_trx_pro_v3';
 
@@ -1243,13 +1091,18 @@
                     suggestedDay: 1,
                     selectedSchedaDay: 1,
                     activeWorkoutDay: 1,
-                    targets: {},     // { exId: number }
-                    checkedSets: {}, // { "dayId_exId_idx": true }
-                    draftReps: {},   // { "dayId_exId_idx": number }
-                    rpe: {},         // { "dayId_exId": number }
-                    restChecks: {},  // { "idx": true }
-                    logs: []         // [{ date, dayId, dayTitle, type, setsDone, totalSets, avgRpe, progressed }]
+                    targets: {},
+                    checkedSets: {},
+                    draftReps: {},
+                    rpe: {},
+                    restChecks: {},
+                    logs: []
                 };
+            }
+
+            function clampDay(id) {
+                var n = parseInt(id, 10);
+                return (n >= 1 && n <= 4) ? n : 1;
             }
 
             function loadState() {
@@ -1274,15 +1127,8 @@
                 return base;
             }
 
-            function clampDay(id) {
-                var n = parseInt(id, 10);
-                return (n >= 1 && n <= 4) ? n : 1;
-            }
-
             function saveState() {
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                } catch (e) {}
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
             }
 
             var state = loadState();
@@ -1321,7 +1167,7 @@
             }
 
             /* =========================================================
-               3. TOAST & WEB AUDIO API DUAL-TONE BEEP
+               3. TOAST & WEB AUDIO API ALERTS
                ========================================================= */
             var toastEl = document.getElementById('toast');
             var toastTimer = null;
@@ -1330,9 +1176,7 @@
                 toastEl.textContent = msg;
                 toastEl.classList.add('show');
                 if (toastTimer) clearTimeout(toastTimer);
-                toastTimer = setTimeout(function () {
-                    toastEl.classList.remove('show');
-                }, 2600);
+                toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
             }
 
             function playDualBeep() {
@@ -1357,39 +1201,117 @@
                 } catch (e) {}
             }
 
+            function playTripleAlertBeep() {
+                try {
+                    var Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (!Ctx) return;
+                    var ctx = new Ctx();
+                    var now = ctx.currentTime;
+                    [0, 0.24, 0.48].forEach(function (offset) {
+                        var osc = ctx.createOscillator();
+                        var gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(880, now + offset);
+                        gain.gain.setValueAtTime(0.24, now + offset);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.18);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + offset);
+                        osc.stop(now + offset + 0.2);
+                    });
+                } catch (e) {}
+            }
+
             /* =========================================================
-               4. REST TIMER (Date.now()-DRIVEN FOR iOS SAFARI)
+               4. REST TIMER (Date.now()-DRIVEN + FLOATING PILL)
                ========================================================= */
+            var ftimerEl = document.getElementById('floating-timer');
+            var ftimerLabel = document.getElementById('ftimer-label');
+            var ftimerTime = document.getElementById('ftimer-time');
+            var ftimerBar = document.getElementById('ftimer-progress');
+            var ftimerToggle = document.getElementById('ftimer-toggle');
+            var ftimerPlus = document.getElementById('ftimer-plus15');
+            var ftimerStop = document.getElementById('ftimer-stop');
+
             var timer = {
                 totalSec: 90,
                 remainingMs: 90000,
                 endTime: 0,
                 running: false,
+                paused: false,
+                finished: false,
                 label: 'Recupero pronto'
             };
 
+            function fmtSec(sec) {
+                var s = Math.max(0, sec);
+                var m = Math.floor(s / 60);
+                return String(m).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+            }
+
+            function clearTimerAlert() {
+                timer.finished = false;
+                ftimerEl.classList.remove('done');
+                document.body.classList.remove('timer-finished-flash');
+            }
+
+            function triggerTimerDone() {
+                timer.running = false;
+                timer.paused = false;
+                timer.remainingMs = 0;
+                timer.finished = true;
+                clearTimerAlert();
+                timer.finished = true;
+                ftimerEl.classList.remove('hidden');
+                ftimerEl.classList.add('done');
+                ftimerLabel.textContent = 'TEMPO SCADUTO';
+                ftimerTime.textContent = '00:00';
+                ftimerBar.style.width = '100%';
+                ftimerToggle.textContent = 'OK';
+                document.body.classList.add('timer-finished-flash');
+                if (navigator.vibrate) {
+                    try { navigator.vibrate([300, 150, 300, 150, 500]); } catch (e) {}
+                }
+                playTripleAlertBeep();
+                playDualBeep();
+                updateTimerDOM();
+            }
+
             function startRestTimer(seconds, label) {
+                clearTimerAlert();
                 timer.totalSec = Math.max(10, seconds || 90);
                 timer.remainingMs = timer.totalSec * 1000;
                 timer.endTime = Date.now() + timer.remainingMs;
                 timer.running = true;
+                timer.paused = false;
+                timer.finished = false;
                 timer.label = label || 'Recupero';
                 updateTimerDOM();
             }
 
             function toggleRestTimer() {
+                if (timer.finished) {
+                    stopRestTimer();
+                    return;
+                }
                 if (timer.running) {
                     timer.remainingMs = Math.max(0, timer.endTime - Date.now());
                     timer.running = false;
+                    timer.paused = true;
                 } else {
                     if (timer.remainingMs <= 0) timer.remainingMs = timer.totalSec * 1000;
                     timer.endTime = Date.now() + timer.remainingMs;
                     timer.running = true;
+                    timer.paused = false;
                 }
                 updateTimerDOM();
             }
 
             function adjustRestTimer(deltaSec) {
+                if (timer.finished) {
+                    startRestTimer(15, 'EXTRA');
+                    return;
+                }
                 var deltaMs = deltaSec * 1000;
                 if (timer.running) {
                     timer.remainingMs = Math.max(0, timer.endTime - Date.now() + deltaMs);
@@ -1403,10 +1325,12 @@
                 updateTimerDOM();
             }
 
-            function resetRestTimer() {
+            function stopRestTimer() {
                 timer.running = false;
+                timer.paused = false;
                 timer.remainingMs = timer.totalSec * 1000;
                 timer.endTime = 0;
+                clearTimerAlert();
                 updateTimerDOM();
             }
 
@@ -1415,27 +1339,61 @@
                 var lbl = document.getElementById('timerLabel');
                 var title = document.getElementById('timerTitle');
                 var playBtn = document.getElementById('timerPlayBtn');
-                if (!arc || !lbl) return;
 
                 var ms = timer.running ? Math.max(0, timer.endTime - Date.now()) : timer.remainingMs;
                 var sec = Math.ceil(ms / 1000);
                 var circ = 2 * Math.PI * 26;
                 var ratio = timer.totalSec > 0 ? Math.min(1, Math.max(0, ms / (timer.totalSec * 1000))) : 0;
 
-                lbl.textContent = sec + 's';
-                arc.setAttribute('stroke-dashoffset', String(circ * (1 - ratio)));
-                if (title) title.textContent = timer.running ? ('Recupero • ' + timer.label) : timer.label;
-                if (playBtn) playBtn.textContent = timer.running ? 'Pausa' : 'Avvia';
+                if (lbl) lbl.textContent = sec + 's';
+                if (arc) arc.setAttribute('stroke-dashoffset', String(circ * (1 - ratio)));
+                if (title) {
+                    title.textContent = timer.finished
+                        ? 'Tempo scaduto!'
+                        : (timer.running ? ('Recupero • ' + timer.label) : (timer.paused ? 'In pausa • ' + timer.label : timer.label));
+                }
+                if (playBtn) playBtn.textContent = timer.finished ? 'OK' : (timer.running ? 'Pausa' : 'Avvia');
+
+                var showFloating = timer.running || timer.paused || timer.finished;
+                if (!showFloating) {
+                    ftimerEl.classList.add('hidden');
+                    return;
+                }
+                ftimerEl.classList.remove('hidden');
+                if (timer.finished) {
+                    ftimerEl.classList.add('done');
+                    ftimerLabel.textContent = 'TEMPO SCADUTO';
+                    ftimerTime.textContent = '00:00';
+                    ftimerBar.style.width = '100%';
+                    ftimerToggle.textContent = 'OK';
+                } else {
+                    ftimerEl.classList.remove('done');
+                    ftimerLabel.textContent = timer.running ? timer.label : ('PAUSA · ' + timer.label);
+                    ftimerTime.textContent = fmtSec(sec);
+                    ftimerBar.style.width = (ratio * 100).toFixed(1) + '%';
+                    ftimerToggle.textContent = timer.running ? 'Pausa' : 'Riprendi';
+                }
             }
+
+            ftimerToggle.addEventListener('click', toggleRestTimer);
+            ftimerPlus.addEventListener('click', function () { adjustRestTimer(15); });
+            ftimerStop.addEventListener('click', stopRestTimer);
+
+            document.addEventListener('visibilitychange', function () {
+                if (!document.hidden && timer.running && Date.now() >= timer.endTime) {
+                    triggerTimerDone();
+                } else {
+                    updateTimerDOM();
+                }
+            });
 
             setInterval(function () {
                 if (!timer.running) return;
                 var ms = timer.endTime - Date.now();
                 if (ms <= 0) {
-                    timer.running = false;
-                    timer.remainingMs = 0;
-                    playDualBeep();
+                    triggerTimerDone();
                     showToast('Recupero terminato! Prossima serie.');
+                    return;
                 }
                 updateTimerDOM();
             }, 200);
@@ -1443,11 +1401,7 @@
             /* =========================================================
                5. BIOMECHANICAL 220x130 CANVAS ANIMATION ENGINE
                ========================================================= */
-            var W = 220;
-            var H = 130;
-            var WALL_X = 24;
-            var AX = 28, AY = 24;
-            var FLOOR_Y = 112;
+            var W = 220, H = 130, WALL_X = 24, AX = 28, AY = 24, FLOOR_Y = 112;
 
             function prepCanvas(canvas) {
                 var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1478,83 +1432,52 @@
                     ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
                 }
 
-                // Floor
                 ctx.strokeStyle = '#334155';
                 ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.moveTo(10, FLOOR_Y);
-                ctx.lineTo(W - 10, FLOOR_Y);
-                ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(10, FLOOR_Y); ctx.lineTo(W - 10, FLOOR_Y); ctx.stroke();
 
                 if (mode === 'trx' || mode === 'trx-top') {
                     ctx.strokeStyle = '#475569';
                     ctx.lineWidth = 3;
-                    ctx.beginPath();
-                    ctx.moveTo(WALL_X, 10);
-                    ctx.lineTo(WALL_X, FLOOR_Y);
-                    ctx.stroke();
-
+                    ctx.beginPath(); ctx.moveTo(WALL_X, 10); ctx.lineTo(WALL_X, FLOOR_Y); ctx.stroke();
                     var ax = mode === 'trx-top' ? 62 : AX;
                     var ay = mode === 'trx-top' ? 20 : AY;
                     ctx.fillStyle = '#64748b';
                     ctx.fillRect(ax - 5, ay - 4, 10, 8);
                     ctx.fillStyle = '#f97316';
-                    ctx.beginPath();
-                    ctx.arc(ax, ay, 3.5, 0, Math.PI * 2);
-                    ctx.fill();
+                    ctx.beginPath(); ctx.arc(ax, ay, 3.5, 0, Math.PI * 2); ctx.fill();
                 } else if (mode === 'bar') {
                     ctx.strokeStyle = '#64748b';
                     ctx.lineWidth = 5;
                     ctx.lineCap = 'round';
-                    ctx.beginPath();
-                    ctx.moveTo(46, 28);
-                    ctx.lineTo(174, 28);
-                    ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(46, 28); ctx.lineTo(174, 28); ctx.stroke();
                 }
             }
 
             function seg(ctx, x1, y1, x2, y2, color, width) {
-                ctx.strokeStyle = color;
-                ctx.lineWidth = width;
-                ctx.lineCap = 'round';
-                ctx.lineJoin = 'round';
-                ctx.beginPath();
-                ctx.moveTo(x1, y1);
-                ctx.lineTo(x2, y2);
-                ctx.stroke();
+                ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+                ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
             }
 
             function head(ctx, x, y, r) {
                 ctx.fillStyle = '#e2e8f0';
-                ctx.beginPath();
-                ctx.arc(x, y, r || 6.5, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.beginPath(); ctx.arc(x, y, r || 6.5, 0, Math.PI * 2); ctx.fill();
                 ctx.fillStyle = '#0f172a';
-                ctx.beginPath();
-                ctx.arc(x, y, (r || 6.5) - 1.5, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.beginPath(); ctx.arc(x, y, (r || 6.5) - 1.5, 0, Math.PI * 2); ctx.fill();
                 ctx.fillStyle = '#cbd5e1';
-                ctx.beginPath();
-                ctx.arc(x, y, (r || 6.5) - 2.2, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.beginPath(); ctx.arc(x, y, (r || 6.5) - 2.2, 0, Math.PI * 2); ctx.fill();
             }
 
             function dot(ctx, x, y, r, color) {
                 ctx.fillStyle = color;
-                ctx.beginPath();
-                ctx.arc(x, y, r, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
             }
 
             function dashedGuide(ctx, x1, y1, x2, y2, color, label, lx, ly) {
                 ctx.save();
                 ctx.setLineDash([4, 3]);
-                ctx.strokeStyle = color;
-                ctx.lineWidth = 1.4;
-                ctx.beginPath();
-                ctx.moveTo(x1, y1);
-                ctx.lineTo(x2, y2);
-                ctx.stroke();
+                ctx.strokeStyle = color; ctx.lineWidth = 1.4;
+                ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
                 ctx.restore();
                 if (label) {
                     ctx.fillStyle = color;
@@ -1567,22 +1490,13 @@
                 var p = 0.5 - 0.5 * Math.cos(t * Math.PI * 2);
 
                 if (id === 'trx_fly') {
-                    // Back to wall (facing right), feet planted, chest opens wide forward
                     drawBg(ctx, 'trx');
-                    var fx = 78, fy = FLOOR_Y;
-                    var lean = 0.42 + p * 0.28;
-                    var hipX = fx + Math.sin(lean) * 40;
-                    var hipY = fy - Math.cos(lean) * 40;
-                    var shX = hipX + Math.sin(lean) * 34;
-                    var shY = hipY - Math.cos(lean) * 34;
-                    var hdX = shX + Math.sin(lean) * 10;
-                    var hdY = shY - Math.cos(lean) * 10;
-
-                    var hFarX = shX + 30 - p * 12;
-                    var hFarY = shY + 6 - p * 8;
-                    var hNearX = shX + 30 - p * 12;
-                    var hNearY = shY + 12 + p * 12;
-
+                    var fx = 78, fy = FLOOR_Y, lean = 0.42 + p * 0.28;
+                    var hipX = fx + Math.sin(lean) * 40, hipY = fy - Math.cos(lean) * 40;
+                    var shX = hipX + Math.sin(lean) * 34, shY = hipY - Math.cos(lean) * 34;
+                    var hdX = shX + Math.sin(lean) * 10, hdY = shY - Math.cos(lean) * 10;
+                    var hFarX = shX + 30 - p * 12, hFarY = shY + 6 - p * 8;
+                    var hNearX = shX + 30 - p * 12, hNearY = shY + 12 + p * 12;
                     seg(ctx, AX, AY, hFarX, hFarY, '#ea580c', 2.2);
                     seg(ctx, AX, AY, hNearX, hNearY, '#f97316', 2.5);
                     seg(ctx, fx, fy, hipX, hipY, '#94a3b8', 5.5);
@@ -1594,27 +1508,15 @@
                     seg(ctx, (shX + hNearX) * 0.5, (shY + hNearY) * 0.5 + 4, hNearX, hNearY, '#34d399', 4);
                     dot(ctx, hNearX, hNearY, 3.2, '#f97316');
                     dot(ctx, hFarX, hFarY, 2.8, '#ea580c');
-                }
-                else if (id === 'trx_triceps') {
-                    // Back to wall (facing right), elbows high & fixed ahead of forehead, FK forearm
+                } else if (id === 'trx_triceps') {
                     drawBg(ctx, 'trx');
-                    var fx = 66, fy = FLOOR_Y;
-                    var lean = 0.62 - p * 0.22;
-                    var hipX = fx + Math.sin(lean) * 40;
-                    var hipY = fy - Math.cos(lean) * 40;
-                    var shX = hipX + Math.sin(lean) * 34;
-                    var shY = hipY - Math.cos(lean) * 34;
-                    var hdX = shX + Math.sin(lean) * 10;
-                    var hdY = shY - Math.cos(lean) * 10;
-
-                    var upperAng = -0.35;
-                    var elbX = shX + Math.cos(upperAng) * 20;
-                    var elbY = shY + Math.sin(upperAng) * 20;
-                    // p=0 extended forward (-0.25), p=1 flexed near forehead (-2.05)
+                    var fx = 66, fy = FLOOR_Y, lean = 0.62 - p * 0.22;
+                    var hipX = fx + Math.sin(lean) * 40, hipY = fy - Math.cos(lean) * 40;
+                    var shX = hipX + Math.sin(lean) * 34, shY = hipY - Math.cos(lean) * 34;
+                    var hdX = shX + Math.sin(lean) * 10, hdY = shY - Math.cos(lean) * 10;
+                    var elbX = shX + Math.cos(-0.35) * 20, elbY = shY + Math.sin(-0.35) * 20;
                     var foreAng = -0.25 - p * 1.80;
-                    var hx = elbX + Math.cos(foreAng) * 18;
-                    var hy = elbY + Math.sin(foreAng) * 18;
-
+                    var hx = elbX + Math.cos(foreAng) * 18, hy = elbY + Math.sin(foreAng) * 18;
                     seg(ctx, AX, AY, hx, hy, '#f97316', 2.5);
                     seg(ctx, fx, fy, hipX, hipY, '#94a3b8', 5.5);
                     seg(ctx, hipX, hipY, shX, shY, '#c2783c', 7.5);
@@ -1623,93 +1525,49 @@
                     seg(ctx, elbX, elbY, hx, hy, '#34d399', 4.4);
                     dot(ctx, elbX, elbY, 2.8, '#e2e8f0');
                     dot(ctx, hx, hy, 3.2, '#f97316');
-                }
-                else if (id === 'trx_t_fly') {
-                    // Chest facing wall (looking left), STRICT horizontal shoulder line "T"
+                } else if (id === 'trx_t_fly') {
                     drawBg(ctx, 'trx');
-                    var fx = 62, fy = FLOOR_Y;
-                    var lean = 0.56 - p * 0.24;
-                    var hipX = fx + Math.sin(lean) * 40;
-                    var hipY = fy - Math.cos(lean) * 40;
-                    var shX = hipX + Math.sin(lean) * 34;
-                    var shY = hipY - Math.cos(lean) * 34;
-                    var hdX = shX + Math.sin(lean) * 10;
-                    var hdY = shY - Math.cos(lean) * 10;
-
+                    var fx = 62, fy = FLOOR_Y, lean = 0.56 - p * 0.24;
+                    var hipX = fx + Math.sin(lean) * 40, hipY = fy - Math.cos(lean) * 40;
+                    var shX = hipX + Math.sin(lean) * 34, shY = hipY - Math.cos(lean) * 34;
+                    var hdX = shX + Math.sin(lean) * 10, hdY = shY - Math.cos(lean) * 10;
                     dashedGuide(ctx, shX - 42, shY, shX + 36, shY, 'rgba(16,185,129,0.55)', 'T', shX + 40, shY + 3);
-
-                    // Hands stay strictly on y === shY throughout the rep
-                    var reach = -34 + p * 52; // -34 (left forward) -> +18 (wide back)
-                    var hx = shX + reach;
-                    var hy = shY;
-                    var elbX = (shX + hx) * 0.5;
-                    var elbY = shY;
-
+                    var hx = shX - 34 + p * 52, hy = shY;
                     seg(ctx, AX, AY, hx, hy, '#f97316', 2.5);
                     seg(ctx, fx, fy, hipX, hipY, '#94a3b8', 5.5);
                     seg(ctx, hipX, hipY, shX, shY, '#c2783c', 7.5);
                     head(ctx, hdX, hdY, 6.5);
-                    seg(ctx, shX, shY, elbX, elbY, '#10b981', 4.8);
-                    seg(ctx, elbX, elbY, hx, hy, '#34d399', 4.4);
+                    seg(ctx, shX, shY, (shX + hx) * 0.5, shY, '#10b981', 4.8);
+                    seg(ctx, (shX + hx) * 0.5, shY, hx, hy, '#34d399', 4.4);
                     dot(ctx, hx, hy, 3.2, '#f97316');
-                }
-                else if (id === 'trx_y_fly') {
-                    // Chest facing wall (looking left), steep diagonal overhead lift ~55° "Y"
+                } else if (id === 'trx_y_fly') {
                     drawBg(ctx, 'trx');
-                    var fx = 62, fy = FLOOR_Y;
-                    var lean = 0.56 - p * 0.24;
-                    var hipX = fx + Math.sin(lean) * 40;
-                    var hipY = fy - Math.cos(lean) * 40;
-                    var shX = hipX + Math.sin(lean) * 34;
-                    var shY = hipY - Math.cos(lean) * 34;
-                    var hdX = shX + Math.sin(lean) * 10;
-                    var hdY = shY - Math.cos(lean) * 10;
-
-                    var yEndAng = Math.PI + 1.05; // ~60° above left-horizontal
+                    var fx = 62, fy = FLOOR_Y, lean = 0.56 - p * 0.24;
+                    var hipX = fx + Math.sin(lean) * 40, hipY = fy - Math.cos(lean) * 40;
+                    var shX = hipX + Math.sin(lean) * 34, shY = hipY - Math.cos(lean) * 34;
+                    var hdX = shX + Math.sin(lean) * 10, hdY = shY - Math.cos(lean) * 10;
+                    var yEndAng = Math.PI + 1.05;
                     dashedGuide(ctx, shX - 38, shY, shX + 18, shY, 'rgba(148,163,184,0.28)', '', 0, 0);
-                    dashedGuide(
-                        ctx, shX, shY,
-                        shX + Math.cos(yEndAng) * 44, shY + Math.sin(yEndAng) * 44,
-                        'rgba(249,115,22,0.65)', 'Y',
-                        shX + Math.cos(yEndAng) * 48 - 4, shY + Math.sin(yEndAng) * 48 - 2
-                    );
-
+                    dashedGuide(ctx, shX, shY, shX + Math.cos(yEndAng) * 44, shY + Math.sin(yEndAng) * 44, 'rgba(249,115,22,0.65)', 'Y', shX + Math.cos(yEndAng) * 48 - 4, shY + Math.sin(yEndAng) * 48 - 2);
                     var ang = (Math.PI + 0.06) + p * 0.99;
-                    var hx = shX + Math.cos(ang) * 34;
-                    var hy = shY + Math.sin(ang) * 34;
-                    var elbX = shX + Math.cos(ang) * 17;
-                    var elbY = shY + Math.sin(ang) * 17;
-
+                    var hx = shX + Math.cos(ang) * 34, hy = shY + Math.sin(ang) * 34;
                     seg(ctx, AX, AY, hx, hy, '#f97316', 2.5);
                     seg(ctx, fx, fy, hipX, hipY, '#94a3b8', 5.5);
                     seg(ctx, hipX, hipY, shX, shY, '#c2783c', 7.5);
                     head(ctx, hdX, hdY, 6.5);
-                    seg(ctx, shX, shY, elbX, elbY, '#10b981', 4.8);
-                    seg(ctx, elbX, elbY, hx, hy, '#34d399', 4.4);
+                    seg(ctx, shX, shY, shX + Math.cos(ang) * 17, shY + Math.sin(ang) * 17, '#10b981', 4.8);
+                    seg(ctx, shX + Math.cos(ang) * 17, shY + Math.sin(ang) * 17, hx, hy, '#34d399', 4.4);
                     dot(ctx, hx, hy, 3.2, '#f97316');
-                }
-                else if (id === 'trx_row') {
-                    // Chest facing wall (looking left), STRICT FK so elbow protrudes BEHIND spine
+                } else if (id === 'trx_row') {
                     drawBg(ctx, 'trx');
-                    var fx = 46, fy = FLOOR_Y;
-                    // Ground angle: ~38° (0.66 rad) at bottom -> ~62° (1.08 rad) at top
-                    var groundAng = 0.66 + p * 0.42;
-                    var hipX = fx + Math.cos(groundAng) * 40;
-                    var hipY = fy - Math.sin(groundAng) * 40;
-                    var shX = hipX + Math.cos(groundAng) * 34;
-                    var shY = hipY - Math.sin(groundAng) * 34;
-                    var hdX = shX + Math.cos(groundAng) * 10;
-                    var hdY = shY - Math.sin(groundAng) * 10;
-
-                    // Upper arm sweeps from pointing left-up (PI + 0.35) to backward past torso (0.18)
+                    var fx = 46, fy = FLOOR_Y, groundAng = 0.66 + p * 0.42;
+                    var hipX = fx + Math.cos(groundAng) * 40, hipY = fy - Math.sin(groundAng) * 40;
+                    var shX = hipX + Math.cos(groundAng) * 34, shY = hipY - Math.sin(groundAng) * 34;
+                    var hdX = shX + Math.cos(groundAng) * 10, hdY = shY - Math.sin(groundAng) * 10;
                     var upperAng = (Math.PI + 0.35) - p * (Math.PI + 0.17);
-                    var elbX = shX + Math.cos(upperAng) * 20;
-                    var elbY = shY + Math.sin(upperAng) * 20;
-                    // Forearm reaches left toward anchor handle
+                    var elbX = shX + Math.cos(upperAng) * 20, elbY = shY + Math.sin(upperAng) * 20;
                     var foreAng = (Math.PI + 0.35) - p * 0.40;
-                    var hx = elbX + Math.cos(foreAng) * 19;
-                    var hy = elbY + Math.sin(foreAng) * 19;
-
+                    var hx = elbX + Math.cos(foreAng) * 19, hy = elbY + Math.sin(foreAng) * 19;
                     seg(ctx, AX, AY, hx, hy, '#f97316', 2.5);
                     seg(ctx, fx, fy, hipX, hipY, '#94a3b8', 5.5);
                     seg(ctx, hipX, hipY, shX, shY, '#c2783c', 7.5);
@@ -1718,27 +1576,16 @@
                     seg(ctx, elbX, elbY, hx, hy, '#34d399', 4.4);
                     dot(ctx, elbX, elbY, 2.9, '#e2e8f0');
                     dot(ctx, hx, hy, 3.2, '#f97316');
-                }
-                else if (id === 'trx_bicep_curl') {
-                    // Chest facing wall (looking left), FK positive anatomical flexion 15° -> 130°
+                } else if (id === 'trx_bicep_curl') {
                     drawBg(ctx, 'trx');
-                    var fx = 64, fy = FLOOR_Y;
-                    var lean = 0.56 - p * 0.22;
-                    var hipX = fx + Math.sin(lean) * 40;
-                    var hipY = fy - Math.cos(lean) * 40;
-                    var shX = hipX + Math.sin(lean) * 34;
-                    var shY = hipY - Math.cos(lean) * 34;
-                    var hdX = shX + Math.sin(lean) * 10;
-                    var hdY = shY - Math.cos(lean) * 10;
-
-                    var upperAng = Math.PI + 0.16; // fixed forward-left high toward anchor
-                    var elbX = shX + Math.cos(upperAng) * 20;
-                    var elbY = shY + Math.sin(upperAng) * 20;
-                    // Elbow angle strictly positive 15° (0.26 rad) -> 130° (2.27 rad) toward face
-                    var foreAng = upperAng + (0.26 + p * 2.01);
-                    var hx = elbX + Math.cos(foreAng) * 18;
-                    var hy = elbY + Math.sin(foreAng) * 18;
-
+                    var fx = 64, fy = FLOOR_Y, lean = 0.56 - p * 0.22;
+                    var hipX = fx + Math.sin(lean) * 40, hipY = fy - Math.cos(lean) * 40;
+                    var shX = hipX + Math.sin(lean) * 34, shY = hipY - Math.cos(lean) * 34;
+                    var hdX = shX + Math.sin(lean) * 10, hdY = shY - Math.cos(lean) * 10;
+                    var upperAng = Math.PI + 0.16;
+                    var elbX = shX + Math.cos(upperAng) * 20, elbY = shY + Math.sin(upperAng) * 20;
+                    var foreAng = upperAng + (0.26 + p * 2.09);
+                    var hx = elbX + Math.cos(foreAng) * 18, hy = elbY + Math.sin(foreAng) * 18;
                     seg(ctx, AX, AY, hx, hy, '#f97316', 2.5);
                     seg(ctx, fx, fy, hipX, hipY, '#94a3b8', 5.5);
                     seg(ctx, hipX, hipY, shX, shY, '#c2783c', 7.5);
@@ -1747,192 +1594,113 @@
                     seg(ctx, elbX, elbY, hx, hy, '#34d399', 4.4);
                     dot(ctx, elbX, elbY, 2.8, '#e2e8f0');
                     dot(ctx, hx, hy, 3.2, '#f97316');
-                }
-                else if (id === 'plank_fallout') {
+                } else if (id === 'plank_fallout') {
                     drawBg(ctx, 'trx');
-                    var fx = 52, fy = FLOOR_Y;
-                    var lean = 0.65 + p * 0.42;
-                    var hipX = fx + Math.sin(lean) * 40;
-                    var hipY = fy - Math.cos(lean) * 40;
-                    var shX = hipX + Math.sin(lean) * 34;
-                    var shY = hipY - Math.cos(lean) * 34;
-                    var hdX = shX + Math.sin(lean) * 10;
-                    var hdY = shY - Math.cos(lean) * 10;
-
-                    var hx = shX + 6 + p * 32;
-                    var hy = shY + 26 - p * 32;
-
+                    var fx = 52, fy = FLOOR_Y, lean = 0.65 + p * 0.42;
+                    var hipX = fx + Math.sin(lean) * 40, hipY = fy - Math.cos(lean) * 40;
+                    var shX = hipX + Math.sin(lean) * 34, shY = hipY - Math.cos(lean) * 34;
+                    var hdX = shX + Math.sin(lean) * 10, hdY = shY - Math.cos(lean) * 10;
+                    var hx = shX + 6 + p * 32, hy = shY + 26 - p * 32;
                     seg(ctx, AX, AY, hx, hy, '#f97316', 2.5);
                     seg(ctx, fx, fy, hipX, hipY, '#94a3b8', 5.5);
                     seg(ctx, hipX, hipY, shX, shY, '#c2783c', 7.5);
                     head(ctx, hdX, hdY, 6.5);
                     seg(ctx, shX, shY, hx, hy, '#10b981', 4.6);
                     dot(ctx, hx, hy, 3.2, '#f97316');
-                }
-                else if (id === 'thoracic_open') {
+                } else if (id === 'thoracic_open') {
                     drawBg(ctx, 'trx');
-                    var fx1 = 84, fx2 = 104, fy = FLOOR_Y;
-                    var hipX = 96, hipY = 74;
-                    var shX = 104 + p * 8;
-                    var shY = 44 + p * 3;
-                    var hdX = shX + 4, hdY = shY - 10;
-                    var hx = shX + 18 + p * 10;
-                    var hy = shY + 12 - p * 6;
-
+                    var hipX = 96, hipY = 74, shX = 104 + p * 8, shY = 44 + p * 3;
+                    var hx = shX + 18 + p * 10, hy = shY + 12 - p * 6;
                     seg(ctx, AX, AY, hx, hy, '#f97316', 2.4);
-                    seg(ctx, fx1, fy, hipX, hipY, '#64748b', 5);
-                    seg(ctx, fx2, fy, hipX, hipY, '#94a3b8', 5.5);
+                    seg(ctx, 84, FLOOR_Y, hipX, hipY, '#64748b', 5);
+                    seg(ctx, 104, FLOOR_Y, hipX, hipY, '#94a3b8', 5.5);
                     seg(ctx, hipX, hipY, shX, shY, '#c2783c', 7.5);
-                    head(ctx, hdX, hdY, 6.5);
+                    head(ctx, shX + 4, shY - 10, 6.5);
                     seg(ctx, shX, shY, hx, hy, '#10b981', 4.6);
                     dot(ctx, hx, hy, 3.2, '#f97316');
-                }
-                else if (id === 'pushup' || id === 'decline_pushup') {
-                    // Facing RIGHT; elbows ALWAYS bend BACKWARD (left) & UP (ceiling)
+                } else if (id === 'pushup' || id === 'decline_pushup') {
                     drawBg(ctx, 'floor');
                     var isDec = id === 'decline_pushup';
-                    var fx = 42;
-                    var fy = isDec ? 86 : FLOOR_Y;
-                    var hx = 156, hy = FLOOR_Y;
-
-                    if (isDec) {
-                        ctx.fillStyle = '#334155';
-                        ctx.fillRect(28, 86, 30, FLOOR_Y - 86);
-                    }
-
-                    var shY = (isDec ? 74 : 78) + p * 22;
-                    var shX = 154 - p * 3;
-                    var hipX = (fx + shX) * 0.5;
-                    var hipY = (fy + shY) * 0.5;
-                    var hdX = shX + 12, hdY = shY - 3;
-
-                    // Elbows point backward-left and up
-                    var elbX = shX - 14 - p * 8;
-                    var elbY = (shY + hy) * 0.5 - 6;
-
-                    seg(ctx, fx, fy, hipX, hipY, '#94a3b8', 5.5);
-                    seg(ctx, hipX, hipY, shX, shY, '#c2783c', 7.5);
-                    head(ctx, hdX, hdY, 6.5);
+                    var fx = 42, fy = isDec ? 86 : FLOOR_Y, hx = 156, hy = FLOOR_Y;
+                    if (isDec) { ctx.fillStyle = '#334155'; ctx.fillRect(28, 86, 30, FLOOR_Y - 86); }
+                    var shY = (isDec ? 74 : 78) + p * 22, shX = 154 - p * 3;
+                    var elbX = shX - 14 - p * 8, elbY = (shY + hy) * 0.5 - 6;
+                    seg(ctx, fx, fy, (fx + shX) * 0.5, (fy + shY) * 0.5, '#94a3b8', 5.5);
+                    seg(ctx, (fx + shX) * 0.5, (fy + shY) * 0.5, shX, shY, '#c2783c', 7.5);
+                    head(ctx, shX + 12, shY - 3, 6.5);
                     seg(ctx, shX, shY, elbX, elbY, '#10b981', 4.8);
                     seg(ctx, elbX, elbY, hx, hy, '#34d399', 4.4);
                     dot(ctx, elbX, elbY, 2.8, '#e2e8f0');
                     dot(ctx, hx, hy, 3, '#f97316');
-                }
-                else if (id === 'squat') {
+                } else if (id === 'squat') {
                     drawBg(ctx, 'floor');
-                    var fx = 108, fy = FLOOR_Y;
-                    var hipX = 104 - p * 20;
-                    var hipY = 66 + p * 24;
-                    var knX = 110 + p * 14;
-                    var knY = 89 + p * 2;
-                    var shX = hipX + 6 + p * 10;
-                    var shY = hipY - 30 + p * 4;
-                    var hdX = shX + 4, hdY = shY - 9;
-                    var hx = shX + 12 + p * 18;
-                    var hy = shY + 12 - p * 8;
-
-                    seg(ctx, fx, fy, knX, knY, '#94a3b8', 5.5);
+                    var hipX = 104 - p * 20, hipY = 66 + p * 24, knX = 110 + p * 14, knY = 89 + p * 2;
+                    var shX = hipX + 6 + p * 10, shY = hipY - 30 + p * 4;
+                    seg(ctx, 108, FLOOR_Y, knX, knY, '#94a3b8', 5.5);
                     seg(ctx, knX, knY, hipX, hipY, '#cbd5e1', 5.8);
                     seg(ctx, hipX, hipY, shX, shY, '#c2783c', 7.5);
-                    head(ctx, hdX, hdY, 6.5);
-                    seg(ctx, shX, shY, hx, hy, '#10b981', 4.5);
+                    head(ctx, shX + 4, shY - 9, 6.5);
+                    seg(ctx, shX, shY, shX + 12 + p * 18, shY + 12 - p * 8, '#10b981', 4.5);
                     dot(ctx, knX, knY, 2.6, '#e2e8f0');
-                }
-                else if (id === 'lunge') {
+                } else if (id === 'lunge') {
                     drawBg(ctx, 'floor');
-                    var fFrontX = 132, fBackX = 66;
                     var hipX = 104, hipY = 66 + p * 22;
                     var fKnX = 128 + p * 8, fKnY = 89 - p * 2;
                     var bKnX = 82 - p * 10, bKnY = 90 + p * 18;
                     var shX = hipX + 4, shY = hipY - 30;
-                    var hdX = shX + 2, hdY = shY - 9;
-
-                    seg(ctx, fBackX, FLOOR_Y - p * 2, bKnX, bKnY, '#64748b', 5);
+                    seg(ctx, 66, FLOOR_Y - p * 2, bKnX, bKnY, '#64748b', 5);
                     seg(ctx, bKnX, bKnY, hipX, hipY, '#64748b', 5.2);
-                    seg(ctx, fFrontX, FLOOR_Y, fKnX, fKnY, '#94a3b8', 5.5);
+                    seg(ctx, 132, FLOOR_Y, fKnX, fKnY, '#94a3b8', 5.5);
                     seg(ctx, fKnX, fKnY, hipX, hipY, '#cbd5e1', 5.8);
                     seg(ctx, hipX, hipY, shX, shY, '#c2783c', 7.5);
-                    head(ctx, hdX, hdY, 6.5);
+                    head(ctx, shX + 2, shY - 9, 6.5);
                     seg(ctx, shX, shY, shX + 10, shY + 18, '#10b981', 4.2);
-                }
-                else if (id === 'bulgarian') {
+                } else if (id === 'bulgarian') {
                     drawBg(ctx, 'trx');
-                    var fFrontX = 138;
-                    var rearFootX = 74, rearFootY = 84;
-                    var hipX = 114, hipY = 66 + p * 22;
-                    var fKnX = 134 + p * 8, fKnY = 89 - p * 2;
-                    var bKnX = 94 - p * 6, bKnY = 86 + p * 18;
+                    var rearFootX = 74, rearFootY = 84, hipX = 114, hipY = 66 + p * 22;
+                    var fKnX = 134 + p * 8, fKnY = 89 - p * 2, bKnX = 94 - p * 6, bKnY = 86 + p * 18;
                     var shX = hipX + 6, shY = hipY - 30;
-                    var hdX = shX + 2, hdY = shY - 9;
-
                     seg(ctx, AX, AY, rearFootX, rearFootY, '#f97316', 2.4);
                     seg(ctx, rearFootX, rearFootY, bKnX, bKnY, '#64748b', 5);
                     seg(ctx, bKnX, bKnY, hipX, hipY, '#64748b', 5.2);
-                    seg(ctx, fFrontX, FLOOR_Y, fKnX, fKnY, '#94a3b8', 5.5);
+                    seg(ctx, 138, FLOOR_Y, fKnX, fKnY, '#94a3b8', 5.5);
                     seg(ctx, fKnX, fKnY, hipX, hipY, '#cbd5e1', 5.8);
                     seg(ctx, hipX, hipY, shX, shY, '#c2783c', 7.5);
-                    head(ctx, hdX, hdY, 6.5);
+                    head(ctx, shX + 2, shY - 9, 6.5);
                     dot(ctx, rearFootX, rearFootY, 3.2, '#f97316');
-                }
-                else if (id === 'pistol') {
-                    // Facing LEFT holding taut TRX straps
+                } else if (id === 'pistol') {
                     drawBg(ctx, 'trx');
-                    var fx = 120, fy = FLOOR_Y;
-                    var hipX = 124 + p * 16;
-                    var hipY = 68 + p * 26;
-                    var knX = 116 - p * 12;
-                    var knY = 90 + p * 2;
-                    var shX = hipX - 4 - p * 6;
-                    var shY = hipY - 28 + p * 2;
-                    var hdX = shX - 2, hdY = shY - 9;
-                    var hx = shX - 28;
-                    var hy = shY + 6 - p * 4;
-                    var freeFootX = hipX - 38;
-                    var freeFootY = hipY + 8 - p * 4;
-
+                    var hipX = 124 + p * 16, hipY = 68 + p * 26, knX = 116 - p * 12, knY = 90 + p * 2;
+                    var shX = hipX - 4 - p * 6, shY = hipY - 28 + p * 2;
+                    var hx = shX - 28, hy = shY + 6 - p * 4;
                     seg(ctx, AX, AY, hx, hy, '#f97316', 2.4);
-                    seg(ctx, hipX, hipY, freeFootX, freeFootY, '#34d399', 4.8);
-                    seg(ctx, fx, fy, knX, knY, '#94a3b8', 5.5);
+                    seg(ctx, hipX, hipY, hipX - 38, hipY + 8 - p * 4, '#34d399', 4.8);
+                    seg(ctx, 120, FLOOR_Y, knX, knY, '#94a3b8', 5.5);
                     seg(ctx, knX, knY, hipX, hipY, '#cbd5e1', 5.8);
                     seg(ctx, hipX, hipY, shX, shY, '#c2783c', 7.5);
-                    head(ctx, hdX, hdY, 6.5);
+                    head(ctx, shX - 2, shY - 9, 6.5);
                     seg(ctx, shX, shY, hx, hy, '#10b981', 4.5);
                     dot(ctx, hx, hy, 3.2, '#f97316');
-                }
-                else if (id === 'trx_hamstring') {
-                    // Supine on floor, heels suspended from overhead anchor (62, 20)
+                } else if (id === 'trx_hamstring') {
                     drawBg(ctx, 'trx-top');
-                    var shX = 162, shY = 104;
-                    var hdX = 176, hdY = 102;
-                    var hipX = 120;
-                    var hipY = 104 - p * 18;
-                    var heelX = 62 + p * 28;
-                    var heelY = 92;
-                    var knX = (hipX + heelX) * 0.5;
-                    var knY = (hipY + heelY) * 0.5 - p * 24;
-
+                    var hipX = 120, hipY = 104 - p * 18, heelX = 62 + p * 28, heelY = 92;
+                    var knX = (hipX + heelX) * 0.5, knY = (hipY + heelY) * 0.5 - p * 24;
                     seg(ctx, 62, 20, heelX, heelY, '#f97316', 2.4);
-                    seg(ctx, shX, shY, hipX, hipY, '#c2783c', 7.2);
-                    head(ctx, hdX, hdY, 6.5);
+                    seg(ctx, 162, 104, hipX, hipY, '#c2783c', 7.2);
+                    head(ctx, 176, 102, 6.5);
                     seg(ctx, hipX, hipY, knX, knY, '#cbd5e1', 5.6);
                     seg(ctx, knX, knY, heelX, heelY, '#94a3b8', 5.2);
                     dot(ctx, heelX, heelY, 3.4, '#f97316');
                     dot(ctx, knX, knY, 2.6, '#e2e8f0');
-                }
-                else if (id === 'pullup' || id === 'chinup' || id === 'dead_hang') {
+                } else if (id === 'pullup' || id === 'chinup' || id === 'dead_hang') {
                     drawBg(ctx, 'bar');
-                    var barY = 28, cx = 110;
-                    var grip = id === 'chinup' ? 16 : 26;
+                    var barY = 28, cx = 110, grip = id === 'chinup' ? 16 : 26;
                     var lift = id === 'dead_hang' ? (Math.sin(t * Math.PI * 2) * 2) : (p * 38);
-                    var shY = 66 - lift;
-                    var hipY = shY + 30;
-                    var ftY = hipY + 28;
-
+                    var shY = 66 - lift, hipY = shY + 30, ftY = hipY + 28;
                     var lHand = cx - grip, rHand = cx + grip;
                     var lElbX = cx - grip - (id === 'dead_hang' ? 0 : (id === 'chinup' ? p * 4 : p * 12));
                     var rElbX = cx + grip + (id === 'dead_hang' ? 0 : (id === 'chinup' ? p * 4 : p * 12));
                     var elbY = (barY + shY) * 0.5 + (id === 'dead_hang' ? 0 : p * 10);
-
                     seg(ctx, cx - 5, hipY, cx - 6, ftY, '#94a3b8', 4.8);
                     seg(ctx, cx + 5, hipY, cx + 6, ftY, '#94a3b8', 4.8);
                     ctx.fillStyle = '#c2783c';
@@ -1944,23 +1712,13 @@
                     seg(ctx, rElbX, elbY, rHand, barY, '#34d399', 4);
                     dot(ctx, lHand, barY, 3, '#f97316');
                     dot(ctx, rHand, barY, 3, '#f97316');
-
-                    if (id === 'dead_hang') {
-                        ctx.strokeStyle = 'rgba(16,185,129,0.55)';
-                        ctx.lineWidth = 1.6;
-                        ctx.beginPath();
-                        ctx.moveTo(cx + 26, 72); ctx.lineTo(cx + 26, 98);
-                        ctx.moveTo(cx + 22, 93); ctx.lineTo(cx + 26, 98); ctx.lineTo(cx + 30, 93);
-                        ctx.stroke();
-                    }
                 }
             }
 
             /* =========================================================
-               6. SINGLE requestAnimationFrame LOOP (THUMBNAILS + MODAL)
+               6. SINGLE requestAnimationFrame LOOP & MODAL
                ========================================================= */
-            var animT = 0;
-            var lastTs = performance.now();
+            var animT = 0, lastTs = performance.now();
             var modal = { open: false, exId: null, playing: true, speed: 1, t: 0 };
 
             function tickAnimations(ts) {
@@ -1972,8 +1730,7 @@
                 for (var i = 0; i < thumbs.length; i++) {
                     var cv = thumbs[i];
                     if (cv.offsetParent === null) continue;
-                    var ctx = prepCanvas(cv);
-                    drawEx(ctx, cv.getAttribute('data-ex-id'), animT);
+                    drawEx(prepCanvas(cv), cv.getAttribute('data-ex-id'), animT);
                 }
 
                 if (modal.open && modal.exId) {
@@ -1981,22 +1738,15 @@
                     var mcv = document.getElementById('modalCanvas');
                     if (mcv) drawEx(prepCanvas(mcv), modal.exId, modal.t);
                 }
-
                 requestAnimationFrame(tickAnimations);
             }
 
             function openModal(dayId, exId) {
                 var ex = findExMeta(dayId, exId);
                 var info = EXERCISE_INFO[exId] || { name: ex ? ex.name : exId, cue: '', mistake: '' };
-                modal.open = true;
-                modal.exId = exId;
-                modal.playing = true;
-                modal.t = 0;
-
+                modal.open = true; modal.exId = exId; modal.playing = true; modal.t = 0;
                 document.getElementById('modalTitle').textContent = ex ? ex.name : info.name;
-                document.getElementById('modalSub').textContent = ex
-                    ? (ex.sets + ' serie × ' + formatTarget(ex) + ' • rec ' + ex.rest + 's')
-                    : 'Guida tecnica';
+                document.getElementById('modalSub').textContent = ex ? (ex.sets + ' serie × ' + formatTarget(ex) + ' • rec ' + ex.rest + 's') : 'Guida tecnica';
                 document.getElementById('modalCue').textContent = info.cue;
                 document.getElementById('modalMistake').textContent = info.mistake;
                 document.getElementById('modalPlayBtn').textContent = 'Pausa';
@@ -2018,9 +1768,7 @@
             function renderScheda() {
                 renderHeader();
                 var sugDay = getDay(state.suggestedDay);
-                var heroBtnText = sugDay.type === 'rest'
-                    ? ('Apri Recupero · Giorno ' + sugDay.id)
-                    : ('Inizia Giorno ' + sugDay.id);
+                var heroBtnText = sugDay.type === 'rest' ? ('Apri Recupero · Giorno ' + sugDay.id) : ('Inizia Giorno ' + sugDay.id);
 
                 document.getElementById('heroCard').innerHTML =
                     '<div>' +
@@ -2202,27 +1950,17 @@
                     });
 
                     body.querySelectorAll('[data-open-modal]').forEach(function (btn) {
-                        btn.addEventListener('click', function () {
-                            openModal(d.id, btn.getAttribute('data-open-modal'));
-                        });
+                        btn.addEventListener('click', function () { openModal(d.id, btn.getAttribute('data-open-modal')); });
                     });
 
                     document.getElementById('completeRestBtn').addEventListener('click', function () {
                         var doneCount = d.checklist.filter(function (_, i) { return !!state.restChecks[i]; }).length;
                         state.logs.unshift({
                             date: new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' }),
-                            dayId: 4,
-                            dayTitle: d.title,
-                            type: 'rest',
-                            setsDone: doneCount,
-                            totalSets: d.checklist.length,
-                            avgRpe: '—',
-                            progressed: []
+                            dayId: 4, dayTitle: d.title, type: 'rest', setsDone: doneCount, totalSets: d.checklist.length, avgRpe: '—', progressed: []
                         });
                         state.restChecks = {};
-                        state.suggestedDay = 1;
-                        state.selectedSchedaDay = 1;
-                        state.activeWorkoutDay = 1;
+                        state.suggestedDay = 1; state.selectedSchedaDay = 1; state.activeWorkoutDay = 1;
                         saveState();
                         showToast('Riposo completato! Si riparte dal Giorno 1.');
                         switchTab('diario');
@@ -2230,7 +1968,6 @@
                     return;
                 }
 
-                // Timer UI for workout days
                 var circ = (2 * Math.PI * 26).toFixed(2);
                 timerHost.innerHTML =
                     '<div class="timer-card">' +
@@ -2255,7 +1992,7 @@
                 document.getElementById('timerPlayBtn').addEventListener('click', toggleRestTimer);
                 document.getElementById('timerMinusBtn').addEventListener('click', function () { adjustRestTimer(-15); });
                 document.getElementById('timerPlusBtn').addEventListener('click', function () { adjustRestTimer(15); });
-                document.getElementById('timerResetBtn').addEventListener('click', resetRestTimer);
+                document.getElementById('timerResetBtn').addEventListener('click', stopRestTimer);
                 updateTimerDOM();
 
                 var exCards = d.exercises.map(function (ex) {
@@ -2265,21 +2002,26 @@
                         var key = d.id + '_' + ex.id + '_' + s;
                         var isChk = !!state.checkedSets[key];
                         var repVal = (typeof state.draftReps[key] === 'number') ? state.draftReps[key] : target;
+                        var curSetRpe = state.rpe[key] || null;
+                        var rpeBtns = '';
+                        for (var r = 6; r <= 10; r++) {
+                            var rTitle = 'RPE ' + r + ' — ' + (10 - r) + ' ripetizioni di riserva in questa serie';
+                            rpeBtns += '<button type="button" class="rpe-pill ' + (r <= 7 ? 'easy ' : '') + (curSetRpe === r ? 'active' : '') + '" title="' + rTitle + '" data-rpe-key="' + key + '" data-rpe-val="' + r + '">' + r + '</button>';
+                        }
                         setsHtml +=
                             '<div class="set-chip ' + (isChk ? 'checked' : '') + '">' +
-                                '<button class="set-left" data-set-toggle="' + key + '" data-rest="' + ex.rest + '" data-exname="' + ex.name + '">' +
-                                    '<span class="check-box" style="width:19px;height:19px;font-size:11px;">' + (isChk ? '✓' : '') + '</span>' +
-                                    '<span>S' + (s + 1) + '</span>' +
-                                '</button>' +
-                                '<input class="rep-input" type="number" min="1" max="300" value="' + repVal + '" data-rep-key="' + key + '" aria-label="Ripetizioni serie ' + (s + 1) + '">' +
+                                '<div class="set-chip-top">' +
+                                    '<button type="button" class="set-left" data-set-toggle="' + key + '" data-rest="' + ex.rest + '" data-exname="' + ex.name + '">' +
+                                        '<span class="check-box" style="width:19px;height:19px;font-size:11px;">' + (isChk ? '✓' : '') + '</span>' +
+                                        '<span>Serie ' + (s + 1) + '</span>' +
+                                    '</button>' +
+                                    '<input class="rep-input" type="number" min="1" max="300" value="' + repVal + '" data-rep-key="' + key + '" aria-label="Ripetizioni serie ' + (s + 1) + '">' +
+                                '</div>' +
+                                '<div class="rpe-row">' +
+                                    '<span class="rpe-label" title="RPE = ripetizioni di riserva in questa serie (6 = 4+ rip, 10 = cedimento)">RPE</span>' +
+                                    '<div class="rpe-pills">' + rpeBtns + '</div>' +
+                                '</div>' +
                             '</div>';
-                    }
-
-                    var rpeKey = d.id + '_' + ex.id;
-                    var curRpe = state.rpe[rpeKey] || null;
-                    var rpeBtns = '';
-                    for (var r = 6; r <= 10; r++) {
-                        rpeBtns += '<button class="rpe-pill ' + (r <= 7 ? 'easy ' : '') + (curRpe === r ? 'active' : '') + '" data-rpe-key="' + rpeKey + '" data-rpe-val="' + r + '">' + r + '</button>';
                     }
 
                     return '<div class="wo-ex-card">' +
@@ -2293,10 +2035,6 @@
                             '</div>' +
                         '</div>' +
                         '<div class="sets-grid">' + setsHtml + '</div>' +
-                        '<div class="rpe-row">' +
-                            '<span class="rpe-label">RPE (6 facile · 10 limite)</span>' +
-                            '<div class="rpe-pills">' + rpeBtns + '</div>' +
-                        '</div>' +
                     '</div>';
                 }).join('');
 
@@ -2305,9 +2043,7 @@
                     '<button class="btn btn-primary btn-full" id="completeWorkoutBtn" style="margin-top:14px;">Completa Allenamento · Giorno ' + d.id + '</button>';
 
                 body.querySelectorAll('[data-open-modal]').forEach(function (btn) {
-                    btn.addEventListener('click', function () {
-                        openModal(d.id, btn.getAttribute('data-open-modal'));
-                    });
+                    btn.addEventListener('click', function () { openModal(d.id, btn.getAttribute('data-open-modal')); });
                 });
 
                 body.querySelectorAll('[data-set-toggle]').forEach(function (btn) {
@@ -2328,18 +2064,13 @@
                 body.querySelectorAll('[data-rep-key]').forEach(function (inp) {
                     inp.addEventListener('change', function () {
                         var v = parseInt(inp.value, 10);
-                        if (!isNaN(v) && v > 0) {
-                            state.draftReps[inp.getAttribute('data-rep-key')] = v;
-                            saveState();
-                        }
+                        if (!isNaN(v) && v > 0) { state.draftReps[inp.getAttribute('data-rep-key')] = v; saveState(); }
                     });
                 });
 
                 body.querySelectorAll('[data-rpe-key]').forEach(function (btn) {
                     btn.addEventListener('click', function () {
-                        var rk = btn.getAttribute('data-rpe-key');
-                        var rv = parseInt(btn.getAttribute('data-rpe-val'), 10);
-                        state.rpe[rk] = rv;
+                        state.rpe[btn.getAttribute('data-rpe-key')] = parseInt(btn.getAttribute('data-rpe-val'), 10);
                         saveState();
                         renderAllenamento();
                     });
@@ -2349,57 +2080,49 @@
                     var setsDone = 0, totalSets = 0, rpes = [], progressed = [];
                     d.exercises.forEach(function (ex) {
                         var exAllDone = true;
+                        var exRpes = [];
                         for (var s = 0; s < ex.sets; s++) {
-                            totalSets++;
                             var sk = d.id + '_' + ex.id + '_' + s;
+                            totalSets++;
                             if (state.checkedSets[sk]) setsDone++;
                             else exAllDone = false;
+                            var srVal = state.rpe[sk];
+                            if (typeof srVal === 'number') {
+                                rpes.push(srVal);
+                                exRpes.push(srVal);
+                            }
                         }
-                        var rk = d.id + '_' + ex.id;
-                        var rVal = state.rpe[rk];
-                        if (typeof rVal === 'number') rpes.push(rVal);
-
-                        // Auto-progressione: RPE <= 7 e tutte le serie spuntate
-                        if (exAllDone && typeof rVal === 'number' && rVal <= 7) {
+                        var maxExRpe = exRpes.length ? Math.max.apply(null, exRpes) : null;
+                        if (exAllDone && maxExRpe !== null && maxExRpe <= 7) {
                             var inc = ex.unit === 's' ? 5 : 1;
                             state.targets[ex.id] = getTarget(ex) + inc;
                             progressed.push(ex.name + ' (+' + inc + (ex.unit === 's' ? 's' : '') + ')');
                         }
-
                         for (var c = 0; c < ex.sets; c++) {
                             var ck = d.id + '_' + ex.id + '_' + c;
                             delete state.checkedSets[ck];
                             delete state.draftReps[ck];
+                            delete state.rpe[ck];
                         }
-                        delete state.rpe[rk];
                     });
 
-                    var avgRpe = rpes.length
-                        ? (rpes.reduce(function (a, b) { return a + b; }, 0) / rpes.length).toFixed(1)
-                        : '—';
-
+                    var avgRpe = rpes.length ? (rpes.reduce(function (a, b) { return a + b; }, 0) / rpes.length).toFixed(1) : '—';
                     state.logs.unshift({
                         date: new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' }),
-                        dayId: d.id,
-                        dayTitle: d.title,
-                        type: 'workout',
-                        setsDone: setsDone,
-                        totalSets: totalSets,
-                        avgRpe: avgRpe,
-                        progressed: progressed
+                        dayId: d.id, dayTitle: d.title, type: 'workout', setsDone: setsDone, totalSets: totalSets, avgRpe: avgRpe, rpeSets: rpes, progressed: progressed
+                    });
+
+                    var avgRpe = rpes.length ? (rpes.reduce(function (a, b) { return a + b; }, 0) / rpes.length).toFixed(1) : '—';
+                    state.logs.unshift({
+                        date: new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' }),
+                        dayId: d.id, dayTitle: d.title, type: 'workout', setsDone: setsDone, totalSets: totalSets, avgRpe: avgRpe, progressed: progressed
                     });
 
                     var nextDay = (d.id % 4) + 1;
-                    state.suggestedDay = nextDay;
-                    state.selectedSchedaDay = nextDay;
-                    state.activeWorkoutDay = nextDay;
-                    timer.running = false;
+                    state.suggestedDay = nextDay; state.selectedSchedaDay = nextDay; state.activeWorkoutDay = nextDay;
+                    stopRestTimer();
                     saveState();
-                    showToast(
-                        progressed.length
-                            ? ('Salvato! Auto-progressione su ' + progressed.length + ' es.')
-                            : ('Sessione salvata! Prossimo: Giorno ' + nextDay)
-                    );
+                    showToast(progressed.length ? ('Salvato! Auto-progressione su ' + progressed.length + ' es.') : ('Sessione salvata! Prossimo: Giorno ' + nextDay));
                     switchTab('diario');
                 });
             }
@@ -2430,10 +2153,7 @@
                         ? '<span class="badge orange">Riposo</span>'
                         : '<span class="badge emerald">RPE ' + (item.avgRpe || '—') + '</span>';
                     return '<div class="log-card">' +
-                        '<div class="log-top">' +
-                            '<span class="log-title">Giorno ' + item.dayId + ' · ' + item.dayTitle + '</span>' +
-                            badge +
-                        '</div>' +
+                        '<div class="log-top"><span class="log-title">Giorno ' + item.dayId + ' · ' + item.dayTitle + '</span>' + badge + '</div>' +
                         '<div class="log-date">' + item.date + ' • ' + item.setsDone + ' / ' + item.totalSets + (item.type === 'rest' ? ' attività' : ' serie') + '</div>' +
                         progHtml +
                     '</div>';
@@ -2441,7 +2161,7 @@
             }
 
             /* =========================================================
-               8. NAVIGATION & EVENTS
+               8. NAVIGATION, BACKUP & BOOT
                ========================================================= */
             function switchTab(tab) {
                 activeTab = tab;
@@ -2451,23 +2171,17 @@
                 var btnEl = document.querySelector('.tab-btn[data-tab="' + tab + '"]');
                 if (viewEl) viewEl.classList.add('active');
                 if (btnEl) btnEl.classList.add('active');
-
                 if (tab === 'scheda') renderScheda();
                 else if (tab === 'allenamento') renderAllenamento();
                 else if (tab === 'diario') renderDiario();
             }
 
             document.querySelectorAll('.tab-btn').forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    switchTab(btn.getAttribute('data-tab'));
-                });
+                btn.addEventListener('click', function () { switchTab(btn.getAttribute('data-tab')); });
             });
 
-            // Modal events
             document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
-            document.getElementById('animModal').addEventListener('click', function (e) {
-                if (e.target === this) closeModal();
-            });
+            document.getElementById('animModal').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
             document.getElementById('modalPlayBtn').addEventListener('click', function () {
                 modal.playing = !modal.playing;
                 this.textContent = modal.playing ? 'Pausa' : 'Play';
@@ -2480,22 +2194,16 @@
                 });
             });
 
-            // Backup & Reset events
             document.getElementById('exportJsonBtn').addEventListener('click', function () {
                 try {
                     var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
                     var url = URL.createObjectURL(blob);
                     var a = document.createElement('a');
-                    a.href = url;
-                    a.download = 'calisthenics_trx_backup.json';
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
+                    a.href = url; a.download = 'calisthenics_trx_backup.json';
+                    document.body.appendChild(a); a.click(); document.body.removeChild(a);
                     URL.revokeObjectURL(url);
                     showToast('Backup JSON esportato!');
-                } catch (e) {
-                    showToast('Impossibile esportare il backup.');
-                }
+                } catch (e) { showToast('Impossibile esportare il backup.'); }
             });
 
             document.getElementById('importJsonBtn').addEventListener('click', function () {
@@ -2520,30 +2228,31 @@
                         if (parsed.rpe && typeof parsed.rpe === 'object') clean.rpe = parsed.rpe;
                         if (parsed.restChecks && typeof parsed.restChecks === 'object') clean.restChecks = parsed.restChecks;
                         if (Array.isArray(parsed.logs)) clean.logs = parsed.logs;
-                        state = clean;
-                        saveState();
-                        renderScheda();
-                        renderDiario();
+                        state = clean; saveState();
+                        renderScheda(); renderDiario();
                         showToast('Backup importato con successo!');
-                    } catch (err) {
-                        showToast('File JSON non valido.');
-                    }
+                    } catch (err) { showToast('File JSON non valido.'); }
                 };
                 reader.readAsText(file);
                 e.target.value = '';
             });
 
+            var resetArmed = false;
             document.getElementById('resetAllBtn').addEventListener('click', function () {
-                if (confirm('Vuoi azzerare tutti i progressi e lo storico?')) {
-                    state = defaultState();
-                    saveState();
-                    renderScheda();
-                    renderDiario();
-                    showToast('Progressi azzerati.');
+                if (!resetArmed) {
+                    resetArmed = true;
+                    this.textContent = 'Tocca ancora per confermare reset';
+                    var self = this;
+                    setTimeout(function () { resetArmed = false; self.textContent = 'Reset Progressi'; }, 3500);
+                    return;
                 }
+                resetArmed = false;
+                this.textContent = 'Reset Progressi';
+                state = defaultState(); saveState();
+                renderScheda(); renderDiario();
+                showToast('Progressi azzerati.');
             });
 
-            // Boot app & single animation loop
             renderScheda();
             requestAnimationFrame(tickAnimations);
         })();
