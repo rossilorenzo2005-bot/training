@@ -703,23 +703,6 @@
             color: #04130d;
         }
 
-        .rpe-label { font-size: 11px; font-weight: 700; color: var(--muted); }
-        .rpe-pills { display: flex; gap: 4px; flex-wrap: wrap; }
-
-        .rpe-pill {
-            width: 31px;
-            height: 28px;
-            border-radius: 7px;
-            background: #0b1118;
-            border: 1px solid var(--border);
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--muted);
-        }
-
-        .rpe-pill.active { background: var(--orange); border-color: var(--orange); color: #160a03; }
-        .rpe-pill.easy.active { background: var(--emerald); border-color: var(--emerald); color: #04130d; }
-
         /* =========================================================
            DIARIO TAB
            ========================================================= */
@@ -2053,10 +2036,15 @@
 
                     document.getElementById('completeRestBtn').addEventListener('click', function () {
                         var doneCount = d.checklist.filter(function (_, i) { return !!state.restChecks[i]; }).length;
-                        state.logs.unshift({
-                            date: new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' }),
+                        var todayStr = new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' });
+                        var entry = {
+                            date: todayStr,
                             dayId: 4, dayTitle: d.title, type: 'rest', setsDone: doneCount, totalSets: d.checklist.length, avgRpe: '—', progressed: []
+                        };
+                        state.logs = state.logs.filter(function (l) {
+                            return !(l.date === entry.date && l.dayId === entry.dayId);
                         });
+                        state.logs.unshift(entry);
                         state.restChecks = {};
                         state.suggestedDay = 1; state.selectedSchedaDay = 1; state.activeWorkoutDay = 1;
                         saveState();
@@ -2248,16 +2236,15 @@
                     });
 
                     var avgRpe = rpes.length ? (rpes.reduce(function (a, b) { return a + b; }, 0) / rpes.length).toFixed(1) : '—';
-                    state.logs.unshift({
+                    var entry = {
                         date: new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' }),
                         dayId: d.id, dayTitle: d.title, type: 'workout', setsDone: setsDone, totalSets: totalSets, avgRpe: avgRpe, rpeSets: rpes, progressed: progressed
+                    };
+                    // Evita duplicati per la stessa data e lo stesso giorno di allenamento
+                    state.logs = state.logs.filter(function (l) {
+                        return !(l.date === entry.date && l.dayId === entry.dayId);
                     });
-
-                    var avgRpe = rpes.length ? (rpes.reduce(function (a, b) { return a + b; }, 0) / rpes.length).toFixed(1) : '—';
-                    state.logs.unshift({
-                        date: new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' }),
-                        dayId: d.id, dayTitle: d.title, type: 'workout', setsDone: setsDone, totalSets: totalSets, avgRpe: avgRpe, progressed: progressed
-                    });
+                    state.logs.unshift(entry);
 
                     var nextDay = (d.id % 4) + 1;
                     state.suggestedDay = nextDay; state.selectedSchedaDay = nextDay; state.activeWorkoutDay = nextDay;
