@@ -2419,21 +2419,31 @@
                 });
 
                 document.getElementById('completeWorkoutBtn').addEventListener('click', function () {
-                    var setsDone = 0, totalSets = 0, rpes = [], progressed = [], exSummary = [];
+                    var setsDone = 0, totalSets = 0, totalVolume = 0, rpes = [], progressed = [], exSummary = [];
                     d.exercises.forEach(function (ex) {
                         var exAllDone = true;
                         var exRpes = [];
                         var exDone = 0;
-                        var exRepsList = [];
+                        var exRepsPerSet = [];
+                        var exRpePerSet = [];
+                        var exTotalReps = 0;
+                        var exTarget = getTarget(ex);
                         for (var s = 0; s < ex.sets; s++) {
                             var sk = d.id + '_' + ex.id + '_' + s;
                             totalSets++;
                             var isSetDone = !!state.checkedSets[sk];
-                            if (isSetDone) { setsDone++; exDone++; }
-                            else exAllDone = false;
-                            var rv = (typeof state.draftReps[sk] === 'number') ? state.draftReps[sk] : getTarget(ex);
-                            exRepsList.push(rv);
+                            var rv = (typeof state.draftReps[sk] === 'number') ? state.draftReps[sk] : exTarget;
                             var srVal = state.rpe[sk];
+                            if (isSetDone) {
+                                setsDone++;
+                                exDone++;
+                                exRepsPerSet.push(rv);
+                                exTotalReps += rv;
+                                if (ex.unit !== 's') totalVolume += rv;
+                                exRpePerSet.push(typeof srVal === 'number' ? srVal : null);
+                            } else {
+                                exAllDone = false;
+                            }
                             if (typeof srVal === 'number') {
                                 rpes.push(srVal);
                                 exRpes.push(srVal);
@@ -2442,10 +2452,16 @@
                         exSummary.push({
                             exId: ex.id,
                             name: ex.name,
+                            setsDone: exDone,
+                            totalSets: ex.sets,
                             done: exDone,
                             sets: ex.sets,
                             unit: ex.unit,
-                            repsList: exRepsList,
+                            target: exTarget,
+                            repsPerSet: exRepsPerSet,
+                            totalReps: exTotalReps,
+                            rpePerSet: exRpePerSet,
+                            repsList: exRepsPerSet,
                             rpeList: exRpes
                         });
                         var maxExRpe = exRpes.length ? Math.max.apply(null, exRpes) : null;
@@ -2466,7 +2482,7 @@
                     var avgRpe = rpes.length ? (rpes.reduce(function (a, b) { return a + b; }, 0) / rpes.length).toFixed(1) : '—';
                     var entry = {
                         date: new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' }),
-                        dayId: d.id, dayTitle: d.title, type: 'workout', setsDone: setsDone, totalSets: totalSets, avgRpe: avgRpe, rpeSets: rpes, progressed: progressed, exSummary: exSummary
+                        dayId: d.id, dayTitle: d.title, type: 'workout', setsDone: setsDone, totalSets: totalSets, totalVolume: totalVolume, avgRpe: avgRpe, rpeSets: rpes, progressed: progressed, exSummary: exSummary
                     };
                     // Evita duplicati per la stessa data e lo stesso giorno di allenamento
                     state.logs = state.logs.filter(function (l) {
@@ -2691,6 +2707,12 @@
                         if (ds !== 0) {
                             trendsHtml += '<span class="trend-pill ' + (ds > 0 ? 'good' : 'warn') + '">' + (ds > 0 ? '+' : '') + ds + ' serie</span>';
                         }
+                        if (typeof item.totalVolume === 'number' && typeof prev.totalVolume === 'number' && item.totalVolume > 0 && prev.totalVolume > 0) {
+                            var dv = item.totalVolume - prev.totalVolume;
+                            if (dv !== 0) {
+                                trendsHtml += '<span class="trend-pill ' + (dv > 0 ? 'good' : 'warn') + '">' + (dv > 0 ? '+' : '') + dv + ' rip</span>';
+                            }
+                        }
                     }
 
                     var progHtml = (item.progressed && item.progressed.length)
@@ -2702,6 +2724,10 @@
 
                     // Detail content when expanded
                     var detailHtml = '';
+                    if (typeof item.totalVolume === 'number' && item.totalVolume > 0) {
+                        detailHtml +=
+                            '<div style="margin-top:10px;font-size:11.5px;font-weight:700;color:var(--emerald);">Volume totale sessione: ' + item.totalVolume + ' rip</div>';
+                    }
                     if (Array.isArray(item.rpeSets) && item.rpeSets.length) {
                         var minR = Math.min.apply(null, item.rpeSets);
                         var maxR = Math.max.apply(null, item.rpeSets);
@@ -2717,14 +2743,23 @@
 
                     if (Array.isArray(item.exSummary) && item.exSummary.length) {
                         var exRows = item.exSummary.map(function (es) {
-                            var repsStr = Array.isArray(es.repsList) ? es.repsList.join(', ') + (es.unit === 's' ? 's' : '') : '—';
-                            var rpeStr = (Array.isArray(es.rpeList) && es.rpeList.length) ? (' • RPE: ' + es.rpeList.join(', ')) : '';
+                            var sDone = (typeof es.setsDone === 'number') ? es.setsDone : (es.done || 0);
+                            var sTotal = (typeof es.totalSets === 'number') ? es.totalSets : (es.sets || 0);
+                            var repsArr = Array.isArray(es.repsPerSet) ? es.repsPerSet : (Array.isArray(es.repsList) ? es.repsList : []);
+                            var unitLbl = es.unit || 'rip';
+                            var repsStr = repsArr.length ? (repsArr.join(', ') + ' ' + unitLbl) : 'nessuna serie spuntata';
+                            var totVal = (typeof es.totalReps === 'number') ? es.totalReps : repsArr.reduce(function (a, b) { return a + (Number(b) || 0); }, 0);
+                            var totStr = repsArr.length ? (' • ' + totVal + ' ' + unitLbl + ' tot') : '';
+                            var rpeArr = Array.isArray(es.rpePerSet) ? es.rpePerSet.filter(function (v) { return typeof v === 'number'; }) : (Array.isArray(es.rpeList) ? es.rpeList : []);
+                            var rpeStr = rpeArr.length ? (' • RPE: ' + rpeArr.join(', ')) : '';
                             return '<div class="log-ex-row">' +
-                                '<div class="log-ex-row-top"><span>' + es.name + '</span><span style="color:var(--emerald);">' + es.done + '/' + es.sets + '</span></div>' +
-                                '<div class="log-ex-row-sub">Rip: ' + repsStr + rpeStr + '</div>' +
+                                '<div class="log-ex-row-top"><span>' + es.name + '</span><span style="color:var(--emerald);">' + sDone + '/' + sTotal + ' serie</span></div>' +
+                                '<div class="log-ex-row-sub">' + repsStr + totStr + rpeStr + '</div>' +
                             '</div>';
                         }).join('');
                         detailHtml += '<div class="log-ex-list">' + exRows + '</div>';
+                    } else if (item.type !== 'rest') {
+                        detailHtml += '<div style="margin-top:9px;font-size:11.5px;color:var(--muted);">Dettaglio serie/ripetizioni per esercizio non disponibile per questa sessione precedente.</div>';
                     }
 
                     var delLabel = armedDeleteLogIdx === idx ? 'Tocca ancora per eliminare' : 'Elimina sessione';
