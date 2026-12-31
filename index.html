@@ -724,6 +724,213 @@
         .log-date { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
         .log-meta { font-size: 12px; color: var(--muted); }
 
+        .diario-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px;
+            margin-bottom: 12px;
+            width: 100%;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .diario-chart-wrap {
+            width: 100%;
+            height: 138px;
+            margin-top: 10px;
+            border-radius: 10px;
+            background: #090e14;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .diario-chart-wrap canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .prog-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-top: 10px;
+        }
+
+        .prog-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 9px 11px;
+            border-radius: 10px;
+            background: var(--card-alt);
+            border: 1px solid var(--border);
+            font-size: 12.5px;
+            min-width: 0;
+        }
+
+        .prog-name {
+            font-weight: 700;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
+        }
+
+        .prog-vals {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            font-variant-numeric: tabular-nums;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .filter-pills {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 2px 0 4px;
+            margin: 12px 0 2px;
+            scrollbar-width: none;
+        }
+
+        .filter-pills::-webkit-scrollbar { display: none; }
+
+        .filter-pill {
+            padding: 7px 11px;
+            border-radius: 999px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .filter-pill.active {
+            background: var(--emerald-soft);
+            border-color: var(--emerald);
+            color: var(--emerald);
+        }
+
+        .log-card { padding: 0; }
+        .log-card-toggle {
+            width: 100%;
+            text-align: left;
+            padding: 12px;
+            display: block;
+        }
+
+        .log-trend-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .trend-pill {
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .trend-pill.good {
+            color: var(--emerald);
+            border-color: rgba(16, 185, 129, 0.35);
+            background: var(--emerald-soft);
+        }
+
+        .trend-pill.warn {
+            color: #fbbf24;
+            border-color: rgba(251, 191, 36, 0.35);
+            background: rgba(251, 191, 36, 0.12);
+        }
+
+        .trend-pill.hard {
+            color: #f87171;
+            border-color: rgba(239, 68, 68, 0.35);
+            background: var(--danger-soft);
+        }
+
+        .log-detail {
+            display: none;
+            padding: 0 12px 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .log-card.is-expanded .log-detail {
+            display: block;
+        }
+
+        .rpe-tag-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 7px;
+        }
+
+        .rpe-tag {
+            min-width: 24px;
+            height: 22px;
+            padding: 0 5px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            border: 1px solid transparent;
+        }
+
+        .rpe-tag.easy { background: rgba(16, 185, 129, 0.18); color: #34d399; border-color: rgba(16, 185, 129, 0.35); }
+        .rpe-tag.mid { background: rgba(251, 191, 36, 0.16); color: #fbbf24; border-color: rgba(251, 191, 36, 0.35); }
+        .rpe-tag.hard { background: rgba(239, 68, 68, 0.18); color: #f87171; border-color: rgba(239, 68, 68, 0.35); }
+
+        .log-ex-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 9px;
+        }
+
+        .log-ex-row {
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 9px;
+            padding: 8px 10px;
+            font-size: 12px;
+        }
+
+        .log-ex-row-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .log-ex-row-sub {
+            margin-top: 3px;
+            font-size: 11px;
+            color: var(--muted);
+            font-variant-numeric: tabular-nums;
+        }
+
         /* =========================================================
            BOTTOM TAB BAR
            ========================================================= */
@@ -920,6 +1127,8 @@
         <!-- VIEW 3: DIARIO -->
         <section class="view" id="view-diario">
             <div class="kpi-grid" id="kpiGrid"></div>
+            <div id="diarioRpeCard"></div>
+            <div id="diarioProgCard"></div>
             <div class="backup-card">
                 <h3 class="section-title" style="font-size:15px;">Backup &amp; Ripristino</h3>
                 <p class="section-sub">Esporta o importa i tuoi progressi in formato JSON su iCloud Drive.</p>
@@ -930,6 +1139,7 @@
                 </div>
                 <button class="btn btn-danger btn-full" id="resetAllBtn" style="margin-top:8px;">Reset Progressi</button>
             </div>
+            <div class="filter-pills" id="diarioFilterPills"></div>
             <div class="log-list" id="logList"></div>
         </section>
     </div>
@@ -1215,6 +1425,10 @@
 
             var state = loadState();
             var activeTab = 'scheda';
+            var diarioFilter = 'all';
+            var expandedLogs = {};
+            var armedDeleteLogIdx = null;
+            var armedDeleteTimer = null;
 
             function getDay(id) {
                 var safeId = clampDay(id);
@@ -2205,21 +2419,35 @@
                 });
 
                 document.getElementById('completeWorkoutBtn').addEventListener('click', function () {
-                    var setsDone = 0, totalSets = 0, rpes = [], progressed = [];
+                    var setsDone = 0, totalSets = 0, rpes = [], progressed = [], exSummary = [];
                     d.exercises.forEach(function (ex) {
                         var exAllDone = true;
                         var exRpes = [];
+                        var exDone = 0;
+                        var exRepsList = [];
                         for (var s = 0; s < ex.sets; s++) {
                             var sk = d.id + '_' + ex.id + '_' + s;
                             totalSets++;
-                            if (state.checkedSets[sk]) setsDone++;
+                            var isSetDone = !!state.checkedSets[sk];
+                            if (isSetDone) { setsDone++; exDone++; }
                             else exAllDone = false;
+                            var rv = (typeof state.draftReps[sk] === 'number') ? state.draftReps[sk] : getTarget(ex);
+                            exRepsList.push(rv);
                             var srVal = state.rpe[sk];
                             if (typeof srVal === 'number') {
                                 rpes.push(srVal);
                                 exRpes.push(srVal);
                             }
                         }
+                        exSummary.push({
+                            exId: ex.id,
+                            name: ex.name,
+                            done: exDone,
+                            sets: ex.sets,
+                            unit: ex.unit,
+                            repsList: exRepsList,
+                            rpeList: exRpes
+                        });
                         var maxExRpe = exRpes.length ? Math.max.apply(null, exRpes) : null;
                         if (exAllDone && maxExRpe !== null && maxExRpe <= 7) {
                             var inc = ex.unit === 's' ? 5 : 1;
@@ -2238,7 +2466,7 @@
                     var avgRpe = rpes.length ? (rpes.reduce(function (a, b) { return a + b; }, 0) / rpes.length).toFixed(1) : '—';
                     var entry = {
                         date: new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' }),
-                        dayId: d.id, dayTitle: d.title, type: 'workout', setsDone: setsDone, totalSets: totalSets, avgRpe: avgRpe, rpeSets: rpes, progressed: progressed
+                        dayId: d.id, dayTitle: d.title, type: 'workout', setsDone: setsDone, totalSets: totalSets, avgRpe: avgRpe, rpeSets: rpes, progressed: progressed, exSummary: exSummary
                     };
                     // Evita duplicati per la stessa data e lo stesso giorno di allenamento
                     state.logs = state.logs.filter(function (l) {
@@ -2247,11 +2475,87 @@
                     state.logs.unshift(entry);
 
                     var nextDay = (d.id % 4) + 1;
-                    state.suggestedDay = nextDay; state.selectedSchedaDay = nextDay; state.activeWorkoutDay = nextDay;
+                    state.suggestedDay = nextDay;
+                    state.selectedSchedaDay = nextDay;
+                    state.activeWorkoutDay = nextDay;
                     stopRestTimer();
                     saveState();
                     showToast(progressed.length ? ('Salvato! Auto-progressione su ' + progressed.length + ' es.') : ('Sessione salvata! Prossimo: Giorno ' + nextDay));
                     switchTab('diario');
+                });
+            }
+
+            function rpeClass(val) {
+                if (val <= 7.5) return 'easy';
+                if (val < 9) return 'mid';
+                return 'hard';
+            }
+
+            function drawRpeChart(canvas, workoutLogs) {
+                if (!canvas) return;
+                var recent = workoutLogs.filter(function (l) {
+                    var n = parseFloat(l.avgRpe);
+                    return !isNaN(n) && n >= 5 && n <= 10.5;
+                }).slice(0, 10).reverse();
+
+                var dpr = Math.min(window.devicePixelRatio || 1, 2);
+                var rect = canvas.getBoundingClientRect();
+                var cw = rect.width > 20 ? rect.width : 300;
+                var ch = rect.height > 20 ? rect.height : 138;
+                canvas.width = Math.round(cw * dpr);
+                canvas.height = Math.round(ch * dpr);
+                var ctx = canvas.getContext('2d');
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                ctx.fillStyle = '#090e14';
+                ctx.fillRect(0, 0, cw, ch);
+
+                var padL = 26, padR = 12, padT = 14, padB = 24;
+                var plotW = cw - padL - padR;
+                var plotH = ch - padT - padB;
+                var minY = 6, maxY = 10;
+
+                ctx.font = 'bold 9.5px -apple-system, sans-serif';
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                [7, 8, 9, 10].forEach(function (val) {
+                    var y = padT + plotH * (1 - (val - minY) / (maxY - minY));
+                    ctx.strokeStyle = 'rgba(148,163,184,0.16)';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(cw - padR, y); ctx.stroke();
+                    ctx.fillStyle = '#64748b';
+                    ctx.fillText(String(val), padL - 6, y);
+                });
+
+                if (!recent.length) return;
+
+                var count = recent.length;
+                var slotW = plotW / count;
+                var barW = Math.min(28, Math.max(10, slotW * 0.54));
+
+                recent.forEach(function (item, idx) {
+                    var rpeVal = Math.max(minY, Math.min(maxY, parseFloat(item.avgRpe)));
+                    var xCenter = padL + slotW * idx + slotW / 2;
+                    var x = xCenter - barW / 2;
+                    var yTop = padT + plotH * (1 - (rpeVal - minY) / (maxY - minY));
+                    var barH = Math.max(4, padT + plotH - yTop);
+
+                    var color = rpeVal <= 7.5 ? '#10b981' : (rpeVal < 9 ? '#fbbf24' : '#ef4444');
+                    ctx.fillStyle = color;
+                    ctx.beginPath();
+                    ctx.roundRect ? ctx.roundRect(x, yTop, barW, barH, [4, 4, 0, 0]) : ctx.rect(x, yTop, barW, barH);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#f1f5f9';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'bottom';
+                    ctx.font = 'bold 9.5px -apple-system, sans-serif';
+                    ctx.fillText(rpeVal.toFixed(1), xCenter, yTop - 3);
+
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.textBaseline = 'top';
+                    ctx.font = 'bold 9px -apple-system, sans-serif';
+                    ctx.fillText('G' + item.dayId, xCenter, padT + plotH + 6);
                 });
             }
 
@@ -2267,25 +2571,206 @@
                     '<div class="kpi-card"><div class="kpi-val" style="color:var(--orange);">G' + state.suggestedDay + '</div><div class="kpi-lbl">Prossimo Giorno</div></div>' +
                     '<div class="kpi-card"><div class="kpi-val">' + restLogs.length + '</div><div class="kpi-lbl">Giorni Riposo</div></div>';
 
+                // 2. Andamento RPE chart
+                var rpeCard = document.getElementById('diarioRpeCard');
+                var hasChartData = workoutLogs.some(function (l) { return !isNaN(parseFloat(l.avgRpe)); });
+                if (!hasChartData) {
+                    rpeCard.innerHTML =
+                        '<div class="diario-card">' +
+                            '<h3 class="section-title" style="font-size:15px;">Andamento RPE</h3>' +
+                            '<p class="section-sub">Completa almeno un allenamento con RPE per visualizzare il grafico dell\'intensità media delle tue ultime sedute.</p>' +
+                        '</div>';
+                } else {
+                    rpeCard.innerHTML =
+                        '<div class="diario-card">' +
+                            '<div class="day-card-head" style="margin-bottom:4px;">' +
+                                '<div style="min-width:0;">' +
+                                    '<h3 class="section-title" style="font-size:15px;">Andamento RPE</h3>' +
+                                    '<p class="section-sub">Ultime ' + Math.min(10, workoutLogs.length) + ' sessioni (sx = meno recente, dx = ultima)</p>' +
+                                '</div>' +
+                                '<span class="badge emerald">≤7.5 · 8 · ≥9</span>' +
+                            '</div>' +
+                            '<div class="diario-chart-wrap"><canvas id="rpeTrendCanvas"></canvas></div>' +
+                        '</div>';
+                    drawRpeChart(document.getElementById('rpeTrendCanvas'), workoutLogs);
+                }
+
+                // 3. Target & Auto-progressione card
+                var progressedItems = [];
+                DEFAULT_DAYS.forEach(function (d) {
+                    if (d.type === 'rest') return;
+                    d.exercises.forEach(function (ex) {
+                        var cur = getTarget(ex);
+                        if (cur !== ex.reps) {
+                            var diff = cur - ex.reps;
+                            progressedItems.push(
+                                '<div class="prog-item">' +
+                                    '<span class="prog-name">' + ex.name + '</span>' +
+                                    '<span class="prog-vals">' + ex.reps + ' → <strong style="color:var(--text);">' + cur + (ex.unit === 's' ? 's' : '') + '</strong>' +
+                                    '<span class="badge emerald">' + (diff > 0 ? '+' : '') + diff + (ex.unit === 's' ? 's' : '') + '</span></span>' +
+                                '</div>'
+                            );
+                        }
+                    });
+                });
+
+                var progCard = document.getElementById('diarioProgCard');
+                if (progressedItems.length) {
+                    progCard.innerHTML =
+                        '<div class="diario-card">' +
+                            '<h3 class="section-title" style="font-size:15px;">Target &amp; Auto-progressione</h3>' +
+                            '<p class="section-sub">Esercizi già avanzati rispetto al target iniziale.</p>' +
+                            '<div class="prog-list">' + progressedItems.join('') + '</div>' +
+                        '</div>';
+                } else {
+                    progCard.innerHTML =
+                        '<div class="diario-card">' +
+                            '<h3 class="section-title" style="font-size:15px;">Target &amp; Auto-progressione</h3>' +
+                            '<p class="section-sub">Completa tutte le serie di un esercizio con RPE massimo ≤ 7 per sbloccare automaticamente l\'aumento del target nella sessione successiva.</p>' +
+                        '</div>';
+                }
+
+                // 4. Filter pills
+                var filters = [
+                    { id: 'all', label: 'Tutti' },
+                    { id: '1', label: 'G1 Push' },
+                    { id: '2', label: 'G2 Gambe' },
+                    { id: '3', label: 'G3 Pull' },
+                    { id: '4', label: 'G4 Riposo' }
+                ];
+                var filterEl = document.getElementById('diarioFilterPills');
+                filterEl.innerHTML = filters.map(function (f) {
+                    return '<button type="button" class="filter-pill ' + (diarioFilter === f.id ? 'active' : '') + '" data-diario-filter="' + f.id + '">' + f.label + '</button>';
+                }).join('');
+
+                filterEl.querySelectorAll('[data-diario-filter]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        diarioFilter = btn.getAttribute('data-diario-filter');
+                        renderDiario();
+                    });
+                });
+
+                // 5. Log cards (expandable accordion)
                 var listEl = document.getElementById('logList');
-                if (!state.logs.length) {
-                    listEl.innerHTML = '<div class="log-card"><div class="log-meta">Nessuna sessione registrata. Completa un allenamento o un giorno di riposo per vederlo qui.</div></div>';
+                var visibleEntries = state.logs.map(function (item, idx) { return { item: item, idx: idx }; })
+                    .filter(function (row) {
+                        if (diarioFilter === 'all') return true;
+                        return String(row.item.dayId) === diarioFilter;
+                    });
+
+                if (!visibleEntries.length) {
+                    listEl.innerHTML = '<div class="log-card" style="padding:12px;"><div class="log-meta">' +
+                        (state.logs.length ? 'Nessuna sessione registrata per questo filtro.' : 'Nessuna sessione registrata. Completa un allenamento o un giorno di riposo per vederlo qui.') +
+                    '</div></div>';
                     return;
                 }
 
-                listEl.innerHTML = state.logs.map(function (item) {
+                listEl.innerHTML = visibleEntries.map(function (row) {
+                    var item = row.item;
+                    var idx = row.idx;
+                    var isExp = !!expandedLogs[idx];
+
+                    // Find previous log of the same dayId (older index > idx)
+                    var prev = null;
+                    for (var p = idx + 1; p < state.logs.length; p++) {
+                        if (state.logs[p].dayId === item.dayId) { prev = state.logs[p]; break; }
+                    }
+
+                    var trendsHtml = '';
+                    if (prev && item.type !== 'rest') {
+                        var curRpe = parseFloat(item.avgRpe);
+                        var prevRpe = parseFloat(prev.avgRpe);
+                        if (!isNaN(curRpe) && !isNaN(prevRpe)) {
+                            var dr = curRpe - prevRpe;
+                            if (Math.abs(dr) >= 0.05) {
+                                var rCls = dr < 0 ? 'good' : 'hard';
+                                trendsHtml += '<span class="trend-pill ' + rCls + '">RPE ' + (dr > 0 ? '+' : '') + dr.toFixed(1) + '</span>';
+                            }
+                        }
+                        var ds = (item.setsDone || 0) - (prev.setsDone || 0);
+                        if (ds !== 0) {
+                            trendsHtml += '<span class="trend-pill ' + (ds > 0 ? 'good' : 'warn') + '">' + (ds > 0 ? '+' : '') + ds + ' serie</span>';
+                        }
+                    }
+
                     var progHtml = (item.progressed && item.progressed.length)
                         ? '<div style="margin-top:6px;font-size:11.5px;color:var(--emerald);font-weight:700;">↗ Auto-progressione: ' + item.progressed.join(', ') + '</div>'
                         : '';
                     var badge = item.type === 'rest'
                         ? '<span class="badge orange">Riposo</span>'
                         : '<span class="badge emerald">RPE ' + (item.avgRpe || '—') + '</span>';
-                    return '<div class="log-card">' +
-                        '<div class="log-top"><span class="log-title">Giorno ' + item.dayId + ' · ' + item.dayTitle + '</span>' + badge + '</div>' +
-                        '<div class="log-date">' + item.date + ' • ' + item.setsDone + ' / ' + item.totalSets + (item.type === 'rest' ? ' attività' : ' serie') + '</div>' +
-                        progHtml +
+
+                    // Detail content when expanded
+                    var detailHtml = '';
+                    if (Array.isArray(item.rpeSets) && item.rpeSets.length) {
+                        var minR = Math.min.apply(null, item.rpeSets);
+                        var maxR = Math.max.apply(null, item.rpeSets);
+                        var tags = item.rpeSets.map(function (rv) {
+                            return '<span class="rpe-tag ' + rpeClass(rv) + '">' + rv + '</span>';
+                        }).join('');
+                        detailHtml +=
+                            '<div style="margin-top:10px;">' +
+                                '<div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;">RPE per serie (min ' + minR + ' · max ' + maxR + ' · media ' + (item.avgRpe || '—') + ')</div>' +
+                                '<div class="rpe-tag-grid">' + tags + '</div>' +
+                            '</div>';
+                    }
+
+                    if (Array.isArray(item.exSummary) && item.exSummary.length) {
+                        var exRows = item.exSummary.map(function (es) {
+                            var repsStr = Array.isArray(es.repsList) ? es.repsList.join(', ') + (es.unit === 's' ? 's' : '') : '—';
+                            var rpeStr = (Array.isArray(es.rpeList) && es.rpeList.length) ? (' • RPE: ' + es.rpeList.join(', ')) : '';
+                            return '<div class="log-ex-row">' +
+                                '<div class="log-ex-row-top"><span>' + es.name + '</span><span style="color:var(--emerald);">' + es.done + '/' + es.sets + '</span></div>' +
+                                '<div class="log-ex-row-sub">Rip: ' + repsStr + rpeStr + '</div>' +
+                            '</div>';
+                        }).join('');
+                        detailHtml += '<div class="log-ex-list">' + exRows + '</div>';
+                    }
+
+                    var delLabel = armedDeleteLogIdx === idx ? 'Tocca ancora per eliminare' : 'Elimina sessione';
+                    detailHtml += '<button type="button" class="btn btn-danger btn-full" style="margin-top:10px;padding:9px 12px;font-size:12.5px;" data-delete-log="' + idx + '">' + delLabel + '</button>';
+
+                    return '<div class="log-card ' + (isExp ? 'is-expanded' : '') + '">' +
+                        '<button type="button" class="log-card-toggle" data-toggle-log="' + idx + '" aria-expanded="' + isExp + '">' +
+                            '<div class="log-top"><span class="log-title">Giorno ' + item.dayId + ' · ' + item.dayTitle + '</span>' + badge + '</div>' +
+                            '<div class="log-date">' + item.date + ' • ' + item.setsDone + ' / ' + item.totalSets + (item.type === 'rest' ? ' attività' : ' serie') + (isExp ? ' · ▲' : ' · ▾') + '</div>' +
+                            (trendsHtml ? '<div class="log-trend-row">' + trendsHtml + '</div>' : '') +
+                            progHtml +
+                        '</button>' +
+                        '<div class="log-detail">' + detailHtml + '</div>' +
                     '</div>';
                 }).join('');
+
+                listEl.querySelectorAll('[data-toggle-log]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        var idx = parseInt(btn.getAttribute('data-toggle-log'), 10);
+                        expandedLogs[idx] = !expandedLogs[idx];
+                        renderDiario();
+                    });
+                });
+
+                listEl.querySelectorAll('[data-delete-log]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        var idx = parseInt(btn.getAttribute('data-delete-log'), 10);
+                        if (armedDeleteLogIdx !== idx) {
+                            armedDeleteLogIdx = idx;
+                            if (armedDeleteTimer) clearTimeout(armedDeleteTimer);
+                            armedDeleteTimer = setTimeout(function () {
+                                armedDeleteLogIdx = null;
+                                if (activeTab === 'diario') renderDiario();
+                            }, 3500);
+                            renderDiario();
+                            return;
+                        }
+                        armedDeleteLogIdx = null;
+                        if (armedDeleteTimer) clearTimeout(armedDeleteTimer);
+                        state.logs.splice(idx, 1);
+                        expandedLogs = {};
+                        saveState();
+                        renderDiario();
+                        showToast('Sessione eliminata.');
+                    });
+                });
             }
 
             /* =========================================================
